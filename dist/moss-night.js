@@ -1,5 +1,5 @@
 /*!
- * Moss & Night — website-style-library v1.0.0
+ * Moss & Night — website-style-library v1.0.1
  * Small, dependency-free behaviors for the components in moss-night.css.
  * Load once per page:  <script src=".../moss-night.js" defer></script>
  * Works with plain HTML and with frameworks (React, Svelte, Vue…): new elements are picked up automatically.
@@ -510,7 +510,7 @@
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot); else boot();
 
   window.MN = {
-    version: "1.0.0",
+    version: "1.0.1",
     init: init,
     toast: toast,
     success: success,

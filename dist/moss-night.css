@@ -1,5 +1,5 @@
 /*!
- * Moss & Night — website-style-library v1.0.0
+ * Moss & Night — website-style-library v1.0.1
  * One calm style for every website and app. Light (day) + dark (night).
  * https://github.com/leonard-roepcke/website-style-library  ·  MIT
  *
@@ -657,11 +657,14 @@ a.mn-card:hover, .mn-card--interactive:hover { border-color: var(--mn-line-stron
 .mn-bars__bar.is-current { background: var(--mn-accent); }
 .mn-bars__bar::after { content: attr(data-label); position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; font-size: 12px; color: var(--mn-muted); white-space: nowrap; }
 .mn-bars__bar[data-value]::before { content: attr(data-value); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 4px; font-size: 11px; font-weight: 600; color: var(--mn-muted); white-space: nowrap; }
-.mn-hbars { display: grid; gap: var(--mn-3); }
-.mn-hbars__row { display: grid; grid-template-columns: minmax(70px, 30%) 1fr auto; align-items: center; gap: var(--mn-3); font-size: var(--mn-fs-sm); }
+/* one shared grid so every track starts and ends at the same x, whatever the label/value width */
+.mn-hbars { display: grid; grid-template-columns: minmax(56px, max-content) minmax(0, 1fr) max-content; align-items: center; gap: var(--mn-3); font-size: var(--mn-fs-sm); }
+.mn-hbars__row { display: contents; }
+.mn-hbars__row > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mn-hbars__track { height: 10px; border-radius: var(--mn-pill); background: var(--mn-surface-2); overflow: hidden; }
 .mn-hbars__track > span { display: block; height: 100%; width: var(--mn-v, 50%); background: var(--mn-accent); border-radius: inherit; }
-.mn-hbars__value { font-variant-numeric: tabular-nums; font-weight: 600; }
+.mn-hbars__value { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.mn-bars:has([data-value]) { padding-top: 20px; } /* room for value labels above full-height bars */
 
 /* accordion / FAQ */
 .mn-accordion { border-bottom: var(--mn-border) solid var(--mn-line); }

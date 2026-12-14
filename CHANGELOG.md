@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-14
+- Fix: horizontal bars (`mn-hbars`) share one grid, so all tracks line up.
+- Fix: bar charts with `data-value` leave room above the bars for the numbers.
+
 ## 1.0.0 — 2026-12-14
 First release.
 - Tokens for day (moss on warm paper) and night (light moss on deep blue), Outfit, 14px radius.
