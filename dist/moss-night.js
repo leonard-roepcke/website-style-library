@@ -1,8 +1,11 @@
 /*!
- * Moss & Night — website-style-library v1.0.1
- * Small, dependency-free behaviors for the components in moss-night.css.
- * Load once per page:  <script src=".../moss-night.js" defer></script>
- * Works with plain HTML and with frameworks (React, Svelte, Vue…): new elements are picked up automatically.
+ * Moss & Night v2.0.0 — behaviors for the components in moss-night.css / core.css.
+ * https://github.com/leonard-roepcke/website-style-library · MIT
+ *
+ * Load once per page, in <head>, WITHOUT defer/async:
+ *   <script src=".../dist/moss-night.js"></script>
+ * It sets day/night before first paint (no flash), then initialises components when the
+ * DOM is ready and keeps watching for elements added later (React, Vue, Svelte, htmx…).
  * Public API: window.MN  (see docs/javascript.md)
  */
 (function () {
@@ -11,9 +14,28 @@
 
   var doc = document, root = doc.documentElement;
   var $$ = function (sel, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(sel)); };
-  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rmq = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var reduced = function () { return !!(rmq && rmq.matches); };
   var emit = function (el, name, detail) { el.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: detail || {} })); };
+  var uid = function (p) { return (p || "mn") + "-" + Math.random().toString(36).slice(2, 9); };
+  var resolve = function (t) { return typeof t === "string" ? doc.querySelector(t) : t; };
+  function addToken(el, attr, id) { var v = (el.getAttribute(attr) || "").split(/\s+/).filter(Boolean); if (v.indexOf(id) < 0) v.push(id); el.setAttribute(attr, v.join(" ")); }
+  function removeToken(el, attr, id) { var v = (el.getAttribute(attr) || "").split(/\s+/).filter(function (x) { return x && x !== id; }); if (v.length) el.setAttribute(attr, v.join(" ")); else el.removeAttribute(attr); }
 
+  /* ------------------------------------------------------------------ screen-reader announcements */
+  var liveEl = null;
+  function announce(msg, assertive) {
+    if (!doc.body) return;
+    if (!liveEl) {
+      liveEl = doc.createElement("div"); liveEl.className = "mn-sr-only"; liveEl.setAttribute("aria-live", "polite"); liveEl.setAttribute("aria-atomic", "true");
+      doc.body.appendChild(liveEl);
+    }
+    liveEl.setAttribute("aria-live", assertive ? "assertive" : "polite");
+    liveEl.textContent = "";
+    setTimeout(function () { liveEl.textContent = msg; }, 60);
+  }
+
+  /* ------------------------------------------------------------------ icons */
   /* ------------------------------------------------------------------ icons */
   var I = {
     home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -86,47 +108,70 @@
   function initIcon(el) {
     var name = el.getAttribute("data-mn-icon");
     if (el.getAttribute("data-mn-icon-done") === name) return;
+    if (!I[name] && window.console) console.warn("[moss-night] unknown icon:", name);
     el.innerHTML = iconSVG(name);
     el.setAttribute("data-mn-icon-done", name);
     if (el.hasAttribute("aria-label")) el.setAttribute("role", "img"); else el.setAttribute("aria-hidden", "true");
   }
 
-  /* ------------------------------------------------------------------ theme */
+  /* ------------------------------------------------------------------ theme (runs immediately: no flash) */
   var THEME_KEY = "mn-theme";
   var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
   function storedTheme() { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } }
   function isDark() { var t = root.getAttribute("data-theme"); return t ? t === "dark" : !!(mq && mq.matches); }
-  function syncToggles() { $$("[data-mn-theme-toggle]").forEach(function (t) { if ("checked" in t) t.checked = isDark(); t.setAttribute("aria-checked", isDark()); }); }
-  function setTheme(mode) {
-    if (mode === "dark" || mode === "light") root.setAttribute("data-theme", mode); else root.removeAttribute("data-theme");
-    try { localStorage.setItem(THEME_KEY, mode || "auto"); } catch (e) {}
-    syncToggles(); emit(root, "mn:theme", { theme: isDark() ? "dark" : "light", mode: mode || "auto" });
+  function syncToggles() {
+    $$("[data-mn-theme-toggle]").forEach(function (t) {
+      if (t.tagName === "INPUT") t.checked = isDark(); else t.setAttribute("aria-pressed", String(isDark()));
+    });
   }
-  (function () { var s = storedTheme(); if (s === "dark" || s === "light") root.setAttribute("data-theme", s); })();
-  if (mq && mq.addEventListener) mq.addEventListener("change", syncToggles);
+  function applyTheme(mode) { if (mode === "dark" || mode === "light") root.setAttribute("data-theme", mode); else root.removeAttribute("data-theme"); }
+  function setTheme(mode) {
+    mode = mode === "dark" || mode === "light" ? mode : "auto";
+    applyTheme(mode);
+    try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+    syncToggles(); emit(root, "mn:theme", { theme: isDark() ? "dark" : "light", mode: mode });
+  }
+  // A theme forced in the HTML (<html data-theme="light">, e.g. a brand without dark mode) is respected.
+  if (!root.hasAttribute("data-theme")) applyTheme(storedTheme());
+  if (mq && mq.addEventListener) mq.addEventListener("change", function () { syncToggles(); emit(root, "mn:theme", { theme: isDark() ? "dark" : "light", mode: "auto" }); });
+  window.addEventListener("storage", function (e) { if (e.key === THEME_KEY) { applyTheme(e.newValue); syncToggles(); } });
   function initThemeToggle(t) {
-    t.checked = isDark();
-    t.addEventListener("change", function () { setTheme(t.checked ? "dark" : "light"); });
-    if (t.tagName === "BUTTON") t.addEventListener("click", function () { setTheme(isDark() ? "light" : "dark"); });
+    if (t.tagName === "INPUT") {
+      if (!t.getAttribute("role")) t.setAttribute("role", "switch");
+      t.checked = isDark();
+      t.addEventListener("change", function () { setTheme(t.checked ? "dark" : "light"); });
+    } else {
+      if (t.tagName === "BUTTON" && !t.getAttribute("type")) t.type = "button";
+      t.setAttribute("aria-pressed", String(isDark()));
+      t.addEventListener("click", function () { setTheme(isDark() ? "light" : "dark"); });
+    }
   }
 
   /* ------------------------------------------------------------------ tabs */
   function initTabs(box) {
     var list = box.querySelector(".mn-tabs__list"); if (!list) return;
+    if (!list.getAttribute("role")) list.setAttribute("role", "tablist");
     var tabs = $$('[role="tab"]', list);
     var ind = list.querySelector(".mn-tabs__ind");
-    if (!ind) { ind = doc.createElement("span"); ind.className = "mn-tabs__ind"; list.appendChild(ind); }
+    if (!ind) { ind = doc.createElement("span"); ind.className = "mn-tabs__ind"; ind.setAttribute("aria-hidden", "true"); list.appendChild(ind); }
     function panelOf(t) { var id = t.getAttribute("aria-controls"); return id ? doc.getElementById(id) : null; }
     function move() { var t = list.querySelector('[aria-selected="true"]') || tabs[0]; if (!t) return; ind.style.width = t.offsetWidth + "px"; ind.style.transform = "translateX(" + t.offsetLeft + "px)"; }
     function select(t, focus) {
       tabs.forEach(function (x) {
-        var on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+        var on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1;
         var p = panelOf(x); if (p) p.hidden = !on;
       });
       if (focus) t.focus(); move(); emit(box, "mn:tab", { tab: t, index: tabs.indexOf(t) });
     }
     tabs.forEach(function (t) {
-      var p = panelOf(t); if (p) { p.setAttribute("role", "tabpanel"); p.tabIndex = 0; if (!p.classList.contains("mn-tabs__panel")) p.classList.add("mn-tabs__panel"); }
+      if (t.tagName === "BUTTON" && !t.getAttribute("type")) t.type = "button";
+      if (!t.id) t.id = uid("mn-tab");
+      var p = panelOf(t);
+      if (p) {
+        p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", t.id);
+        if (!p.hasAttribute("tabindex")) p.tabIndex = 0;
+        p.classList.add("mn-tabs__panel");
+      }
       t.addEventListener("click", function () { select(t); });
       t.addEventListener("keydown", function (e) {
         var i = tabs.indexOf(t), n = null;
@@ -137,105 +182,185 @@
       });
     });
     select(list.querySelector('[aria-selected="true"]') || tabs[0]);
-    if (window.ResizeObserver) { var ro = new ResizeObserver(move); ro.observe(list); }
+    if (window.ResizeObserver) new ResizeObserver(move).observe(list);
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(move);
   }
 
   /* ------------------------------------------------------------------ dialogs */
-  function resolve(target) { return typeof target === "string" ? doc.querySelector(target) : target; }
   function openDialog(target) {
-    var d = resolve(target); if (!d) return;
-    if (typeof d.showModal === "function") { if (!d.open) d.showModal(); } else d.setAttribute("open", "");
+    var d = resolve(target); if (!d || d.open) return;
+    d._mnOpener = doc.activeElement;
+    if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
     root.classList.add("mn-no-scroll"); emit(d, "mn:open");
   }
   function closeDialog(target, value) {
     var d = resolve(target); if (!d) return;
-    if (typeof d.close === "function") { if (d.open) d.close(value); } else d.removeAttribute("open");
+    if (typeof d.close === "function") { if (d.open) d.close(value); }
+    else { d.removeAttribute("open"); d.dispatchEvent(new Event("close")); }
   }
   function initDialog(d) {
+    if (!d.hasAttribute("aria-labelledby") && !d.hasAttribute("aria-label")) {
+      var h = d.querySelector("h1, h2, h3"); if (h) { if (!h.id) h.id = uid("mn-dlg"); d.setAttribute("aria-labelledby", h.id); }
+    }
+    var persistent = d.hasAttribute("data-mn-persistent"); // no backdrop / Escape close (e.g. unsaved form)
+    d.addEventListener("cancel", function (e) { if (persistent) e.preventDefault(); });
     d.addEventListener("close", function () {
       if (!doc.querySelector("dialog.mn-modal[open], dialog.mn-drawer[open]")) root.classList.remove("mn-no-scroll");
+      var o = d._mnOpener; d._mnOpener = null;
+      if (o && o.focus && doc.contains(o) && (doc.activeElement === doc.body || !doc.activeElement)) o.focus();
       emit(d, "mn:close", { value: d.returnValue });
     });
+    // Only a press that STARTS and ends on the backdrop closes — dragging a text selection out of the box doesn't.
+    var downOnBackdrop = false;
+    d.addEventListener("pointerdown", function (e) { downOnBackdrop = e.target === d; });
     d.addEventListener("click", function (e) {
-      if (e.target === d) closeDialog(d, "backdrop");
+      if (e.target === d && downOnBackdrop && !persistent) closeDialog(d, "backdrop");
+      downOnBackdrop = false;
       if (d.classList.contains("mn-drawer") && e.target.closest("a[href]")) closeDialog(d);
     });
   }
 
-  /* ------------------------------------------------------------------ menus */
-  function closeMenus(except) {
-    $$(".mn-menu.is-open").forEach(function (m) { if (m !== except) { m.classList.remove("is-open"); var b = trigger(m); if (b) b.setAttribute("aria-expanded", "false"); } });
+  /* ------------------------------------------------------------------ menus + popovers */
+  function closeMenus(except, restoreFocus) {
+    $$(".mn-menu.is-open").forEach(function (m) { if (m !== except && m._mn) m._mn.close(restoreFocus && m.contains(doc.activeElement)); });
   }
-  function trigger(m) { return m.querySelector("[data-mn-menu-trigger]") || m.querySelector("button, [role=button]"); }
-  function items(m) { return $$(".mn-menu__item:not([disabled])", m); }
   function initMenu(m) {
-    var b = trigger(m); if (!b) return;
-    b.setAttribute("aria-haspopup", "true"); b.setAttribute("aria-expanded", "false");
+    var b = m.querySelector("[data-mn-menu-trigger]") || m.querySelector(":scope > button, :scope > [role=button], :scope > a") || m.querySelector("button");
+    if (!b) return;
+    var list = m.querySelector(".mn-menu__list"), panel = list || m.querySelector(".mn-popover");
+    if (!panel) return;
+    if (b.tagName === "BUTTON" && !b.getAttribute("type")) b.type = "button";
+    if (!panel.id) panel.id = uid("mn-menu");
+    b.setAttribute("aria-controls", panel.id); b.setAttribute("aria-expanded", "false");
+    var items = function () { return list ? $$(".mn-menu__item:not([disabled]):not([aria-disabled='true'])", list) : []; };
+    if (list) {
+      b.setAttribute("aria-haspopup", "menu");
+      if (!list.getAttribute("role")) list.setAttribute("role", "menu");
+      if (!list.hasAttribute("aria-labelledby")) { if (!b.id) b.id = uid("mn-mbtn"); list.setAttribute("aria-labelledby", b.id); }
+      $$(".mn-menu__item", list).forEach(function (i) { if (!i.getAttribute("role")) i.setAttribute("role", "menuitem"); i.tabIndex = -1; });
+      $$(".mn-menu__sep", list).forEach(function (s) { s.setAttribute("role", "separator"); });
+      $$(".mn-menu__head", list).forEach(function (s) { s.setAttribute("role", "presentation"); });
+    }
+    function open(focus) {
+      closeMenus(m);
+      m.classList.add("is-open"); b.setAttribute("aria-expanded", "true");
+      var it = items();
+      if (focus === "first" && it[0]) it[0].focus();
+      else if (focus === "last" && it.length) it[it.length - 1].focus();
+      else if (!list && focus) { var f = panel.querySelector("input, select, textarea, button, a[href], [tabindex]:not([tabindex='-1'])"); if (f) f.focus(); }
+    }
+    function close(returnFocus) {
+      if (!m.classList.contains("is-open")) return;
+      m.classList.remove("is-open"); b.setAttribute("aria-expanded", "false");
+      if (returnFocus) b.focus();
+    }
+    m._mn = { open: open, close: close };
     b.addEventListener("click", function (e) {
       e.stopPropagation();
-      var open = !m.classList.contains("is-open"); closeMenus(m);
-      m.classList.toggle("is-open", open); b.setAttribute("aria-expanded", open);
+      if (m.classList.contains("is-open")) close(false);
+      else open(e.detail === 0 ? "first" : null); // e.detail 0 = keyboard activation
     });
     b.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowDown") { e.preventDefault(); closeMenus(m); m.classList.add("is-open"); b.setAttribute("aria-expanded", "true"); var it = items(m); if (it[0]) it[0].focus(); }
+      if (e.key === "ArrowDown") { e.preventDefault(); open("first"); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); open("last"); }
     });
     m.addEventListener("keydown", function (e) {
-      var it = items(m), i = it.indexOf(doc.activeElement);
-      if (e.key === "Escape") { m.classList.remove("is-open"); b.setAttribute("aria-expanded", "false"); b.focus(); }
-      else if (e.key === "ArrowDown" && i > -1) { e.preventDefault(); it[(i + 1) % it.length].focus(); }
-      else if (e.key === "ArrowUp" && i > -1) { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); }
+      var it = items(), i = it.indexOf(doc.activeElement);
+      if (e.key === "Escape" && m.classList.contains("is-open")) { e.stopPropagation(); close(true); }
+      else if (i < 0) return;
+      else if (e.key === "ArrowDown") { e.preventDefault(); it[(i + 1) % it.length].focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); }
+      else if (e.key === "Home") { e.preventDefault(); it[0].focus(); }
+      else if (e.key === "End") { e.preventDefault(); it[it.length - 1].focus(); }
+      else if (e.key === "Tab") close(false);
     });
-    m.addEventListener("click", function (e) { if (e.target.closest(".mn-menu__item")) { m.classList.remove("is-open"); b.setAttribute("aria-expanded", "false"); } });
+    m.addEventListener("focusout", function (e) { if (e.relatedTarget && !m.contains(e.relatedTarget)) close(false); });
+    if (list) list.addEventListener("click", function (e) { if (e.target.closest(".mn-menu__item")) close(true); });
   }
   doc.addEventListener("click", function (e) { if (!e.target.closest(".mn-menu")) closeMenus(); });
 
   /* ------------------------------------------------------------------ toasts */
   function toastBox() {
     var box = doc.querySelector(".mn-toasts");
-    if (!box) { box = doc.createElement("div"); box.className = "mn-toasts"; box.setAttribute("aria-live", "polite"); box.setAttribute("role", "status"); doc.body.appendChild(box); }
+    if (!box) { box = doc.createElement("div"); box.className = "mn-toasts"; box.setAttribute("role", "status"); box.setAttribute("aria-live", "polite"); doc.body.appendChild(box); }
     var bar = doc.querySelector(".mn-bottombar"), off = 0;
-    if (bar && getComputedStyle(bar).display !== "none") off = bar.offsetHeight + 12;
+    if (bar && getComputedStyle(bar).display !== "none" && getComputedStyle(bar).position === "fixed") off = bar.offsetHeight + 12;
     box.style.setProperty("--mn-toast-offset", off + "px");
     return box;
   }
   function toast(msg, opts) {
     opts = opts || {};
+    if (!doc.body) { doc.addEventListener("DOMContentLoaded", function () { toast(msg, opts); }); return { close: function () {}, el: null }; }
     var t = doc.createElement("div");
     t.className = "mn-toast" + (opts.type ? " mn-toast--" + opts.type : "");
-    var dot = doc.createElement("span"); dot.className = "mn-toast__dot";
+    if (opts.type === "danger") t.setAttribute("role", "alert");
+    var dot = doc.createElement("span"); dot.className = "mn-toast__dot"; dot.setAttribute("aria-hidden", "true");
     var m = doc.createElement("span"); m.className = "mn-toast__msg"; m.textContent = msg;
     t.appendChild(dot); t.appendChild(m);
-    var timer, close = function () { clearTimeout(timer); if (!t.parentNode) return; t.classList.add("is-leaving"); setTimeout(function () { t.remove(); }, 200); };
+    var timer = null, left = 0, started = 0;
+    var close = function () {
+      clearTimeout(timer); if (!t.parentNode) return;
+      if (t.contains(doc.activeElement)) { var f = doc.querySelector("main") || doc.body; if (f !== doc.body && !f.hasAttribute("tabindex")) f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: true }); }
+      t.classList.add("is-leaving"); setTimeout(function () { t.remove(); }, reduced() ? 0 : 160);
+    };
+    var run = function () { if (left > 0) { started = Date.now(); timer = setTimeout(close, left); } };
+    var pause = function () { if (timer) { clearTimeout(timer); timer = null; left -= Date.now() - started; } };
     if (opts.action) {
       var a = doc.createElement("button"); a.type = "button"; a.className = "mn-toast__action"; a.textContent = opts.action;
       a.addEventListener("click", function () { if (opts.onAction) opts.onAction(); close(); }); t.appendChild(a);
     }
-    var x = doc.createElement("button"); x.type = "button"; x.className = "mn-toast__close"; x.setAttribute("aria-label", "Dismiss"); x.textContent = "×";
+    var x = doc.createElement("button"); x.type = "button"; x.className = "mn-toast__close"; x.setAttribute("aria-label", "Dismiss notification"); x.innerHTML = iconSVG("x");
     x.addEventListener("click", close); t.appendChild(x);
+    // WCAG 2.2.1: the timer pauses while the pointer or focus is on the toast
+    t.addEventListener("mouseenter", pause); t.addEventListener("mouseleave", run);
+    t.addEventListener("focusin", pause); t.addEventListener("focusout", function (e) { if (!t.contains(e.relatedTarget)) run(); });
+    t.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
     toastBox().appendChild(t);
-    var dur = opts.duration === 0 ? 0 : (opts.duration || (opts.action ? 6000 : 3500));
-    if (dur) timer = setTimeout(close, dur);
+    left = opts.duration === 0 ? 0 : (opts.duration || (opts.action ? 8000 : 4000));
+    run();
     return { close: close, el: t };
   }
 
   /* ------------------------------------------------------------------ buttons */
-  function busy(btn, on) { btn = resolve(btn); if (!btn) return; if (on === false) btn.removeAttribute("aria-busy"); else btn.setAttribute("aria-busy", "true"); }
+  // While busy, a button ignores clicks and Enter/Space (no double submits), but stays focusable.
+  function busy(btn, on) {
+    btn = resolve(btn); if (!btn) return;
+    if (on === false) {
+      btn.removeAttribute("aria-busy");
+      if (btn.hasAttribute("data-mn-busy-set")) { btn.removeAttribute("aria-disabled"); btn.removeAttribute("data-mn-busy-set"); }
+    } else {
+      btn.setAttribute("aria-busy", "true");
+      if (!btn.hasAttribute("aria-disabled")) { btn.setAttribute("aria-disabled", "true"); btn.setAttribute("data-mn-busy-set", ""); }
+    }
+  }
+  doc.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest('[aria-busy="true"], .mn-btn.is-success');
+    if (b) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  doc.addEventListener("submit", function (e) {
+    var s = e.submitter; if (s && s.getAttribute("aria-busy") === "true") { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+
+  // The original children stay in the DOM (framework-safe); a check is layered on top.
+  function overlay(btn, html, cls, color) {
+    var o = doc.createElement("span"); o.className = "mn-btn__done"; o.setAttribute("aria-hidden", "true"); o.innerHTML = html;
+    if (color) o.style.color = color;
+    btn.appendChild(o); btn.classList.add(cls);
+    return o;
+  }
   function success(btn, opts) {
     btn = resolve(btn); if (!btn || btn.classList.contains("is-success")) return;
     opts = opts || {};
-    btn.removeAttribute("aria-busy");
-    var html = btn.innerHTML, w = btn.offsetWidth, label = btn.getAttribute("aria-label");
+    busy(btn, false);
+    var w = btn.offsetWidth;
     btn.style.width = w + "px"; void btn.offsetWidth;
-    btn.classList.add("is-success");
+    var o = overlay(btn, iconSVG("check"), "is-success");
     btn.style.width = btn.offsetHeight + "px";
-    btn.innerHTML = iconSVG("check");
-    btn.setAttribute("aria-label", opts.label || "Done");
+    announce(opts.label || "Done");
     var reset = opts.reset === undefined ? 2200 : opts.reset;
     if (reset !== false) setTimeout(function () {
-      btn.style.width = w + "px"; btn.classList.remove("is-success"); btn.innerHTML = html;
-      if (label === null) btn.removeAttribute("aria-label"); else btn.setAttribute("aria-label", label);
-      setTimeout(function () { btn.style.width = ""; }, 320);
+      btn.style.width = w + "px"; btn.classList.remove("is-success"); o.remove();
+      setTimeout(function () { btn.style.width = ""; }, reduced() ? 0 : 320);
     }, reset);
   }
   function initMorph(btn) {
@@ -246,38 +371,49 @@
   }
   function initHold(btn) {
     var timer = null, done = false;
+    if (btn.tagName === "BUTTON" && !btn.getAttribute("type")) btn.type = "button";
     var ms = function () {
       var a = parseFloat(btn.getAttribute("data-mn-hold")); if (a > 0) return a;
       var v = getComputedStyle(btn).getPropertyValue("--mn-hold").trim();
       return v.indexOf("ms") > -1 ? parseFloat(v) : (parseFloat(v) || 1.2) * 1000;
     };
     var start = function () {
-      if (timer || btn.disabled) return; done = false;
+      if (timer || btn.disabled || btn.getAttribute("aria-disabled") === "true") return; done = false;
       var d = ms(); btn.style.setProperty("--mn-hold", d + "ms"); btn.classList.add("is-holding");
       timer = setTimeout(function () {
         timer = null; done = true; btn.classList.remove("is-holding");
         emit(btn, "mn:confirm");
         var txt = btn.getAttribute("data-mn-hold-done");
-        if (txt) { var old = btn.innerHTML; btn.textContent = txt; setTimeout(function () { btn.innerHTML = old; }, 1800); }
+        announce(txt || "Confirmed");
+        if (txt) {
+          var o = overlay(btn, "", "is-confirmed", getComputedStyle(btn).color); o.textContent = txt;
+          setTimeout(function () { btn.classList.remove("is-confirmed"); o.remove(); }, 1800);
+        }
       }, d);
     };
     var stop = function () { if (timer) { clearTimeout(timer); timer = null; } btn.classList.remove("is-holding"); };
     btn.addEventListener("pointerdown", function (e) { if (e.button === 0 || e.pointerType !== "mouse") start(); });
-    ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { btn.addEventListener(ev, stop); });
+    ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (ev) { btn.addEventListener(ev, stop); });
     btn.addEventListener("keydown", function (e) { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); start(); } });
-    btn.addEventListener("keyup", function (e) { if (e.key === " " || e.key === "Enter") stop(); });
+    btn.addEventListener("keyup", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); stop(); } });
     btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-    btn.addEventListener("click", function (e) { if (!done) e.preventDefault(); });
-    if (!btn.hasAttribute("aria-describedby") && !btn.title) btn.title = "Press and hold";
+    btn.addEventListener("click", function (e) { if (!done) { e.preventDefault(); e.stopImmediatePropagation(); } done = false; });
+    if (!btn.hasAttribute("aria-describedby") && !btn.hasAttribute("aria-description")) btn.setAttribute("aria-description", "Press and hold to confirm");
+    if (!btn.title) btn.title = "Press and hold";
   }
 
   /* ------------------------------------------------------------------ forms */
   function fieldOf(c) { return c.closest(".mn-field"); }
   function setError(c, msg) {
+    if (!c) return;
     var f = fieldOf(c), e = f && f.querySelector(".mn-error");
-    if (msg) { c.setAttribute("aria-invalid", "true"); } else { c.removeAttribute("aria-invalid"); }
-    if (f && !e && msg) { e = doc.createElement("p"); e.className = "mn-error"; e.style.margin = "0"; f.appendChild(e); }
-    if (e) { e.textContent = msg || ""; if (!e.id) e.id = "mn-err-" + Math.random().toString(36).slice(2, 8); if (msg) c.setAttribute("aria-describedby", e.id); }
+    if (f && !e && msg) { e = doc.createElement("p"); e.className = "mn-error"; f.appendChild(e); }
+    if (msg) c.setAttribute("aria-invalid", "true"); else c.removeAttribute("aria-invalid");
+    if (e) {
+      if (!e.id) e.id = uid("mn-err");
+      e.textContent = msg || "";
+      if (msg) addToken(c, "aria-describedby", e.id); else removeToken(c, "aria-describedby", e.id);
+    }
   }
   function validateControl(c) {
     if (!c.willValidate) return true;
@@ -286,85 +422,123 @@
     return ok;
   }
   function validateWithin(scope) {
-    var bad = null;
-    $$("input, select, textarea", scope).forEach(function (c) { if (c.closest("[hidden]")) return; if (!validateControl(c) && !bad) bad = c; });
-    if (bad) bad.focus();
+    scope = resolve(scope); if (!scope) return true;
+    var bad = null, count = 0;
+    $$("input, select, textarea", scope).forEach(function (c) { if (c.closest("[hidden]")) return; if (!validateControl(c)) { count++; if (!bad) bad = c; } });
+    if (bad) { bad.focus(); if (count > 1) announce(count + " fields need attention", true); }
     return !bad;
+  }
+  function initField(f) {
+    // connect hint text to its control once (errors are connected by setError)
+    var hint = f.querySelector(".mn-hint"), c = f.querySelector("input, select, textarea");
+    if (hint && c) { if (!hint.id) hint.id = uid("mn-hint"); addToken(c, "aria-describedby", hint.id); }
+    var err = f.querySelector(".mn-error"); if (err && !err.id) err.id = uid("mn-err");
   }
   function initValidate(form) {
     form.setAttribute("novalidate", "");
     form.addEventListener("submit", function (e) {
       if (!validateWithin(form)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
       if (form.getAttribute("data-mn-validate") === "prevent") e.preventDefault();
-      emit(form, "mn:valid", { data: new FormData(form) });
+      emit(form, "mn:valid", { data: new FormData(form), submitter: e.submitter || null });
     });
-    form.addEventListener("input", function (e) { if (e.target.getAttribute("aria-invalid") === "true") validateControl(e.target); });
-    form.addEventListener("change", function (e) { if (e.target.getAttribute("aria-invalid") === "true") validateControl(e.target); });
+    var recheck = function (e) { if (e.target.getAttribute && e.target.getAttribute("aria-invalid") === "true") validateControl(e.target); };
+    form.addEventListener("input", recheck); form.addEventListener("change", recheck);
   }
 
+  /* one-time code. data-mn-otp="alnum" allows letters too. */
   function initOtp(box) {
-    var ins = $$("input", box);
+    var ins = $$("input", box); if (!ins.length) return;
+    var alnum = box.getAttribute("data-mn-otp") === "alnum";
+    var clean = function (v) { return alnum ? v.replace(/[^0-9a-z]/gi, "").toUpperCase() : v.replace(/\D/g, ""); };
+    if (!box.getAttribute("role")) box.setAttribute("role", "group");
+    if (!box.hasAttribute("aria-label") && !box.hasAttribute("aria-labelledby")) box.setAttribute("aria-label", "One-time code");
+    var check = function () { var code = ins.map(function (x) { return x.value; }).join(""); if (code.length === ins.length) emit(box, "mn:complete", { code: code }); };
+    var fill = function (from, chars) {
+      chars.split("").slice(0, ins.length - from).forEach(function (ch, j) { ins[from + j].value = ch; });
+      ins[Math.min(from + chars.length, ins.length - 1)].focus(); check();
+    };
     ins.forEach(function (i, k) {
-      i.setAttribute("inputmode", "numeric"); i.setAttribute("autocomplete", k === 0 ? "one-time-code" : "off"); i.maxLength = k === 0 ? ins.length : 1;
-      if (!i.getAttribute("aria-label")) i.setAttribute("aria-label", "Digit " + (k + 1));
+      i.setAttribute("inputmode", alnum ? "text" : "numeric");
+      i.setAttribute("autocomplete", k === 0 ? "one-time-code" : "off");
+      i.setAttribute("autocapitalize", "characters"); i.spellcheck = false;
+      i.maxLength = k === 0 ? ins.length : 1; // first box accepts SMS autofill of the whole code
+      if (!i.getAttribute("aria-label")) i.setAttribute("aria-label", (alnum ? "Character " : "Digit ") + (k + 1) + " of " + ins.length);
       i.addEventListener("input", function () {
-        var v = i.value.replace(/\D/g, "");
-        if (v.length > 1) { v.split("").slice(0, ins.length - k).forEach(function (ch, j) { ins[k + j].value = ch; }); var n = ins[Math.min(k + v.length, ins.length - 1)]; n.focus(); }
-        else { i.value = v; if (v && ins[k + 1]) ins[k + 1].focus(); }
+        var v = clean(i.value);
         box.classList.remove("is-error");
-        var code = ins.map(function (x) { return x.value; }).join("");
-        if (code.length === ins.length) emit(box, "mn:complete", { code: code });
+        if (v.length > 1) { i.value = ""; fill(k, v); return; }
+        i.value = v; if (v && ins[k + 1]) ins[k + 1].focus();
+        check();
       });
       i.addEventListener("keydown", function (e) {
         if (e.key === "Backspace" && !i.value && ins[k - 1]) { ins[k - 1].focus(); ins[k - 1].value = ""; e.preventDefault(); }
-        else if (e.key === "ArrowLeft" && ins[k - 1]) ins[k - 1].focus();
-        else if (e.key === "ArrowRight" && ins[k + 1]) ins[k + 1].focus();
+        else if (e.key === "ArrowLeft" && ins[k - 1]) { e.preventDefault(); ins[k - 1].focus(); }
+        else if (e.key === "ArrowRight" && ins[k + 1]) { e.preventDefault(); ins[k + 1].focus(); }
       });
       i.addEventListener("focus", function () { i.select(); });
     });
+    box.addEventListener("paste", function (e) {
+      var k = ins.indexOf(e.target); if (k < 0) return;
+      var v = clean((e.clipboardData || window.clipboardData).getData("text") || "");
+      if (!v) return; e.preventDefault(); box.classList.remove("is-error"); fill(k, v);
+    });
   }
-  function otpError(box) {
+  function otpError(box, msg) {
     box = resolve(box); if (!box) return;
     box.classList.remove("is-error"); void box.offsetWidth; box.classList.add("is-error");
     var ins = $$("input", box); ins.forEach(function (i) { i.value = ""; }); if (ins[0]) ins[0].focus();
+    announce(msg || "That code didn't work. Enter it again.", true);
   }
 
   function initDrop(z) {
     var input = z.querySelector('input[type="file"]'); if (!input) return;
-    var list = z.querySelector(".mn-dropzone__files");
+    var list = z.querySelector(".mn-dropzone__files"), depth = 0;
     var show = function () {
       if (!list) { list = doc.createElement("ul"); list.className = "mn-dropzone__files"; z.appendChild(list); }
       list.innerHTML = "";
-      Array.prototype.forEach.call(input.files, function (f) { var li = doc.createElement("li"); li.textContent = "✓ " + f.name; list.appendChild(li); });
+      Array.prototype.forEach.call(input.files || [], function (f) { var li = doc.createElement("li"); li.textContent = f.name; list.appendChild(li); });
+      var n = (input.files || []).length; if (n) announce(n === 1 ? "1 file selected" : n + " files selected");
       emit(z, "mn:files", { files: input.files });
     };
     input.addEventListener("change", show);
-    z.addEventListener("dragover", function (e) { e.preventDefault(); z.classList.add("is-over"); });
-    z.addEventListener("dragleave", function () { z.classList.remove("is-over"); });
+    z.addEventListener("dragenter", function (e) { e.preventDefault(); depth++; z.classList.add("is-over"); });
+    z.addEventListener("dragover", function (e) { e.preventDefault(); });
+    z.addEventListener("dragleave", function () { if (--depth <= 0) { depth = 0; z.classList.remove("is-over"); } });
     z.addEventListener("drop", function (e) {
-      e.preventDefault(); z.classList.remove("is-over");
-      try { input.files = e.dataTransfer.files; } catch (err) {}
+      e.preventDefault(); depth = 0; z.classList.remove("is-over");
+      var files = e.dataTransfer && e.dataTransfer.files; if (!files || !files.length) return;
+      if (!input.multiple && files.length > 1) { var dt = new DataTransfer(); dt.items.add(files[0]); files = dt.files; }
+      try { input.files = files; } catch (err) {}
       show();
     });
   }
 
+  /* keyboard shortcut to focus a search field: data-mn-shortcut="k" (Ctrl/⌘+K) or "/" */
   var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  var shortcuts = [];
   function initShortcut(input) {
     var key = (input.getAttribute("data-mn-shortcut") || "k").toLowerCase();
     var kbd = input.parentNode && input.parentNode.querySelector(".mn-kbd");
-    if (kbd && !kbd.textContent.trim()) kbd.textContent = key === "/" ? "/" : (isMac ? "⌘" : "Ctrl ") + key.toUpperCase();
-    doc.addEventListener("keydown", function (e) {
-      var typing = /INPUT|TEXTAREA|SELECT/.test((doc.activeElement || {}).tagName || "");
-      if ((key === "/" && e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === key)) { e.preventDefault(); input.focus(); input.select(); }
-    });
+    if (kbd && !kbd.textContent.trim()) { kbd.textContent = key === "/" ? "/" : (isMac ? "⌘" : "Ctrl ") + key.toUpperCase(); kbd.setAttribute("aria-hidden", "true"); }
+    if (!input.hasAttribute("aria-keyshortcuts")) input.setAttribute("aria-keyshortcuts", key === "/" ? "/" : (isMac ? "Meta+" : "Control+") + key.toUpperCase());
+    shortcuts.push({ key: key, input: input });
     input.addEventListener("keydown", function (e) { if (e.key === "Escape") input.blur(); });
   }
+  doc.addEventListener("keydown", function (e) {
+    if (!shortcuts.length || e.defaultPrevented) return;
+    var a = doc.activeElement, typing = a && (/INPUT|TEXTAREA|SELECT/.test(a.tagName) || a.isContentEditable);
+    shortcuts = shortcuts.filter(function (s) { return doc.contains(s.input); });
+    var hit = shortcuts.filter(function (s) {
+      return s.input.offsetParent !== null && ((s.key === "/" && e.key === "/" && !typing) || (s.key !== "/" && (e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === s.key));
+    })[0];
+    if (hit) { e.preventDefault(); hit.input.focus(); hit.input.select(); }
+  });
 
   function initRange(r) {
     var out = r.getAttribute("data-mn-output") && doc.querySelector(r.getAttribute("data-mn-output"));
     var up = function () {
-      var min = +r.min || 0, max = r.max === "" ? 100 : +r.max;
-      r.style.setProperty("--mn-v", ((r.value - min) / (max - min)) * 100 + "%");
+      var min = r.min === "" ? 0 : +r.min, max = r.max === "" ? 100 : +r.max;
+      r.style.setProperty("--mn-v", (max > min ? ((r.value - min) / (max - min)) * 100 : 0) + "%");
       if (out) out.textContent = r.value;
     };
     r.addEventListener("input", up); up();
@@ -386,9 +560,11 @@
     var steps = $$("[data-mn-step]", box).filter(function (s) { return s.closest("[data-mn-steps]") === box; });
     if (!steps.length) return;
     var bar = box.querySelector(".mn-steps__bar"), label = box.querySelector(".mn-steps__label");
-    if (bar && !bar.children.length) steps.forEach(function () { bar.appendChild(doc.createElement("i")); });
+    if (bar) { bar.setAttribute("aria-hidden", "true"); if (!bar.children.length) steps.forEach(function () { bar.appendChild(doc.createElement("i")); }); }
+    if (label) label.setAttribute("aria-live", "polite");
     var cur = 0;
     var nexts = $$("[data-mn-next]", box), prevs = $$("[data-mn-prev]", box);
+    nexts.concat(prevs).forEach(function (b) { if (b.tagName === "BUTTON" && !b.getAttribute("type")) b.type = "button"; });
     nexts.forEach(function (b) { if (!b.hasAttribute("data-mn-next-text")) b.setAttribute("data-mn-next-text", b.textContent.trim()); });
     function go(n, focus) {
       cur = Math.max(0, Math.min(steps.length - 1, n));
@@ -398,7 +574,7 @@
       prevs.forEach(function (b) { b.style.visibility = cur === 0 ? "hidden" : ""; });
       var last = cur === steps.length - 1;
       nexts.forEach(function (b) { b.textContent = last ? (b.getAttribute("data-mn-finish-text") || b.getAttribute("data-mn-next-text")) : b.getAttribute("data-mn-next-text"); });
-      if (focus) { var h = steps[cur].querySelector("h1,h2,h3,h4,input,select,textarea,button"); if (h) { if (/H\d/.test(h.tagName)) h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+      if (focus) { var h = steps[cur].querySelector("h1,h2,h3,h4") || steps[cur].querySelector("input,select,textarea,button"); if (h) { if (/H\d/.test(h.tagName)) h.tabIndex = -1; h.focus({ preventScroll: true }); } }
       emit(box, "mn:step", { index: cur, name: steps[cur].getAttribute("data-mn-step") });
     }
     nexts.forEach(function (b) {
@@ -413,34 +589,39 @@
     go(0);
   }
 
-  /* ------------------------------------------------------------------ small things */
-  function initMark(m) {
-    if (reduced || !window.IntersectionObserver) return;
-    m.classList.add("is-pending");
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { setTimeout(function () { m.classList.remove("is-pending"); }, 250); io.disconnect(); } });
-    }, { threshold: 0.9 });
-    io.observe(m);
-  }
+  /* ------------------------------------------------------------------ data */
   function initTable(t) {
     var heads = $$("thead th", t).map(function (th) { return th.textContent.trim(); });
     $$("tbody tr", t).forEach(function (tr) { $$("td", tr).forEach(function (td, i) { if (!td.hasAttribute("data-label") && heads[i]) td.setAttribute("data-label", heads[i]); }); });
+    // Changing `display` on table parts strips table semantics in some browsers: state them explicitly.
+    if (t.classList.contains("mn-table--stack")) {
+      t.setAttribute("role", "table");
+      $$("thead, tbody, tfoot", t).forEach(function (g) { g.setAttribute("role", "rowgroup"); });
+      $$("tr", t).forEach(function (r) { r.setAttribute("role", "row"); });
+      $$("thead th", t).forEach(function (c) { c.setAttribute("role", "columnheader"); });
+      $$("tbody th", t).forEach(function (c) { c.setAttribute("role", "rowheader"); });
+      $$("td", t).forEach(function (c) { c.setAttribute("role", "cell"); });
+    }
+    // A scrollable wrapper must be reachable by keyboard.
+    var wrap = t.parentElement;
+    if (wrap && wrap.classList.contains("mn-table-wrap") && !wrap.hasAttribute("tabindex") && wrap.scrollWidth > wrap.clientWidth + 1) {
+      wrap.tabIndex = 0; wrap.setAttribute("role", "region");
+      if (!wrap.hasAttribute("aria-label")) { var cap = t.querySelector("caption"); wrap.setAttribute("aria-label", cap ? cap.textContent.trim() : "Table"); }
+    }
   }
   function initSpark(el) {
     var v = (el.getAttribute("data-mn-spark") || "").split(",").map(Number).filter(function (n) { return !isNaN(n); });
     if (v.length < 2) return;
     var min = Math.min.apply(null, v), max = Math.max.apply(null, v), span = max - min || 1;
     var pts = v.map(function (n, i) { return (i / (v.length - 1) * 100).toFixed(2) + "," + (28 - ((n - min) / span) * 26).toFixed(2); });
-    var svg = '<polyline points="' + pts.join(" ") + '"/>';
-    var area = '<path d="M0,30 L' + pts.join(" L") + ' L100,30 Z"/>';
-    var html = area + svg;
-    if (el.tagName.toLowerCase() === "svg") { el.setAttribute("viewBox", "0 0 100 30"); el.setAttribute("preserveAspectRatio", "none"); el.innerHTML = html; el.classList.add("mn-spark"); }
-    else el.innerHTML = '<svg class="mn-spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">' + html + "</svg>";
+    var html = '<path d="M0,30 L' + pts.join(" L") + ' L100,30 Z"/><polyline points="' + pts.join(" ") + '"/>';
+    if (el.tagName.toLowerCase() === "svg") { el.setAttribute("viewBox", "0 0 100 30"); el.setAttribute("preserveAspectRatio", "none"); el.setAttribute("aria-hidden", "true"); el.innerHTML = html; el.classList.add("mn-spark"); }
+    else el.innerHTML = '<svg class="mn-spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true" focusable="false">' + html + "</svg>";
   }
   function copy(text) {
-    var ok = function () { toast("Copied", { type: "success" }); };
-    try { navigator.clipboard.writeText(text).then(ok, function () { toast("Couldn't copy — select the text instead", { type: "warning" }); }); }
-    catch (e) { toast("Couldn't copy — select the text instead", { type: "warning" }); }
+    var ok = function () { toast("Copied to clipboard", { type: "success" }); };
+    var fail = function () { toast("Couldn't copy. Select the text and copy it manually.", { type: "warning" }); };
+    try { navigator.clipboard.writeText(text).then(ok, fail); } catch (e) { fail(); }
   }
 
   /* delegated: chips, open/close, copy */
@@ -448,8 +629,13 @@
     var x = e.target.closest(".mn-chip__remove");
     if (x) {
       var chip = x.closest(".mn-chip"); if (chip) {
-        emit(chip, "mn:remove", { value: chip.getAttribute("data-value") || (chip.firstChild && chip.firstChild.textContent || "").trim() });
-        chip.classList.add("is-removing"); setTimeout(function () { chip.remove(); }, 160);
+        var label = chip.getAttribute("data-value") || (chip.firstChild && chip.firstChild.textContent || "").trim();
+        // keep keyboard focus in the chip list
+        var sib = chip.nextElementSibling || chip.previousElementSibling, next = sib && sib.querySelector(".mn-chip__remove");
+        emit(chip, "mn:remove", { value: label });
+        chip.classList.add("is-removing");
+        setTimeout(function () { chip.remove(); if (next) next.focus(); }, reduced() ? 0 : 150);
+        announce("Removed " + label);
       }
       return;
     }
@@ -460,7 +646,7 @@
     var cp = e.target.closest("[data-mn-copy]");
     if (cp) { var src = cp.getAttribute("data-mn-copy"); var el = src.charAt(0) === "#" ? doc.querySelector(src) : null; copy(el ? el.textContent : src); }
   });
-  doc.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenus(); });
+  doc.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenus(null, true); });
 
   /* ------------------------------------------------------------------ init */
   var REG = [
@@ -471,6 +657,7 @@
     ["[data-mn-menu]", initMenu],
     ["[data-mn-morph]", initMorph],
     ["[data-mn-hold]", initHold],
+    [".mn-field", initField],
     ["form[data-mn-validate]", initValidate],
     [".mn-otp", initOtp],
     [".mn-dropzone", initDrop],
@@ -478,7 +665,6 @@
     [".mn-range", initRange],
     ["[data-mn-billing]", initBilling],
     ["[data-mn-steps]", initSteps],
-    [".mn-mark", initMark],
     [".mn-table", initTable],
     ["[data-mn-spark]", initSpark]
   ];
@@ -498,19 +684,18 @@
   function boot() {
     init(doc);
     if (window.MutationObserver) {
-      var mo = new MutationObserver(function (muts) {
+      new MutationObserver(function (muts) {
         muts.forEach(function (m) {
           if (m.type === "attributes") { if (m.target.hasAttribute("data-mn-icon")) initIcon(m.target); return; }
           m.addedNodes.forEach(function (n) { if (n.nodeType === 1) init(n); });
         });
-      });
-      mo.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-mn-icon"] });
+      }).observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-mn-icon"] });
     }
   }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot); else boot();
 
   window.MN = {
-    version: "1.0.1",
+    version: "2.0.0",
     init: init,
     toast: toast,
     success: success,
@@ -520,9 +705,15 @@
     otpError: otpError,
     validate: validateWithin,
     setError: function (c, m) { setError(resolve(c), m); },
+    announce: announce,
     copy: copy,
     icon: iconSVG,
     icons: Object.keys(I),
-    theme: { get: function () { return isDark() ? "dark" : "light"; }, set: setTheme, toggle: function () { setTheme(isDark() ? "light" : "dark"); } }
+    theme: {
+      get: function () { return isDark() ? "dark" : "light" },
+      mode: function () { var s = storedTheme(); return s === "dark" || s === "light" ? s : "auto"; },
+      set: setTheme,
+      toggle: function () { setTheme(isDark() ? "light" : "dark"); }
+    }
   };
 })();

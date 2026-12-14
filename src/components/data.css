@@ -1,0 +1,79 @@
+/* =========================================================
+   DATA: list, chips, table, charts, accordion, tooltip
+   ========================================================= */
+@layer mn.components {
+  /* divided rows */
+  .mn-list { list-style: none; margin: 0; padding: 0; }
+  .mn-list > li, .mn-list__item { display: flex; align-items: center; gap: var(--mn-3); padding: var(--mn-3) 0; border-bottom: var(--mn-border) solid var(--mn-line); min-height: 52px; }
+  .mn-list > li:last-child { border-bottom: 0; }
+  .mn-list__main { flex: 1; min-width: 0; }
+  .mn-list__title { font-weight: var(--mn-weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mn-list__meta { font-size: var(--mn-fs-sm); color: var(--mn-muted); }
+  .mn-list__end { flex: none; color: var(--mn-muted); font-size: var(--mn-fs-sm); font-variant-numeric: tabular-nums; }
+  .mn-list > li:has(> .mn-check:checked) .mn-list__title { text-decoration: line-through; color: var(--mn-muted); }
+  .mn-list--links > li { padding: 0; }
+  .mn-list--links a { flex: 1; display: flex; align-items: center; gap: var(--mn-3); padding: var(--mn-3) var(--mn-2); margin-inline: calc(var(--mn-2) * -1); border-radius: var(--mn-r-sm); color: inherit; text-decoration: none; }
+  .mn-list--links a:hover { background: var(--mn-hover); color: inherit; }
+
+  /* removable chips */
+  .mn-chips { display: flex; flex-wrap: wrap; gap: var(--mn-2); }
+  .mn-chip { display: inline-flex; align-items: center; gap: 2px; min-height: 32px; padding: 0 var(--mn-3); border-radius: var(--mn-pill); background: var(--mn-surface); border: var(--mn-border) solid var(--mn-line); font-size: var(--mn-fs-sm); transition: opacity var(--mn-fast), scale var(--mn-fast); }
+  .mn-chip:has(.mn-chip__remove) { padding-right: 3px; }
+  .mn-chip__remove { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 0; background: transparent; color: var(--mn-muted); cursor: pointer; font-size: 16px; line-height: 1; }
+  .mn-chip__remove:hover { background: var(--mn-hover); color: var(--mn-ink); }
+  .mn-chip.is-removing { opacity: 0; scale: 0.9; }
+  .mn-chip--accent { background: var(--mn-accent-soft); border-color: transparent; color: var(--mn-accent); }
+
+  /* table — stacks into label/value rows on phones with .mn-table--stack.
+     moss-night.js adds explicit ARIA roles so screen readers keep the table semantics. */
+  .mn-table-wrap { overflow-x: auto; border: var(--mn-border) solid var(--mn-line); border-radius: var(--mn-r); background: var(--mn-surface); }
+  .mn-table-wrap:focus-visible { outline-offset: -2px; }
+  .mn-table { width: 100%; border-collapse: collapse; font-size: var(--mn-fs-sm); font-variant-numeric: tabular-nums; }
+  .mn-table caption { text-align: left; padding: var(--mn-3) var(--mn-4) 0; font-weight: var(--mn-weight-semibold); }
+  .mn-table th { text-align: left; font-weight: var(--mn-weight-semibold); font-size: var(--mn-fs-xs); color: var(--mn-muted); padding: var(--mn-3) var(--mn-4); border-bottom: var(--mn-border) solid var(--mn-line); white-space: nowrap; }
+  .mn-table td { padding: 13px var(--mn-4); border-bottom: var(--mn-border) solid var(--mn-line); vertical-align: middle; }
+  .mn-table tr:last-child td { border-bottom: 0; }
+  .mn-table tbody tr:hover td { background: color-mix(in srgb, var(--mn-ink) 3%, transparent); }
+  .mn-table .mn-num, .mn-table th.mn-num { text-align: right; }
+  @media (max-width: 599px) {
+    .mn-table--stack thead { display: none; }
+    .mn-table--stack tr { display: grid; padding: 10px var(--mn-4); border-bottom: var(--mn-border) solid var(--mn-line); }
+    .mn-table--stack tr:last-child { border-bottom: 0; }
+    .mn-table--stack td { display: flex; justify-content: space-between; gap: var(--mn-4); padding: 5px 0; border: 0; text-align: right; }
+    .mn-table--stack td::before { content: attr(data-label); color: var(--mn-muted); font-size: var(--mn-fs-xs); text-align: left; }
+    .mn-table--stack tbody tr:hover td { background: none; }
+  }
+
+  /* charts. Give the chart container role="img" and an aria-label that states the data. */
+  .mn-bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; gap: clamp(6px, 1.5vw, 14px); height: var(--mn-h, 160px); padding-bottom: var(--mn-5); position: relative; font-variant-numeric: tabular-nums; }
+  .mn-bars:has([data-value]) { padding-top: 20px; }
+  .mn-bars__bar { position: relative; height: var(--mn-v, 50%); min-height: 4px; background: color-mix(in srgb, var(--mn-accent) 35%, var(--mn-surface-2)); border-radius: var(--mn-r-xs) var(--mn-r-xs) 2px 2px; transition: height var(--mn-slow) var(--mn-ease); }
+  .mn-bars__bar.is-current { background: var(--mn-accent); }
+  .mn-bars__bar::after { content: attr(data-label); position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; font-size: 12px; color: var(--mn-muted); white-space: nowrap; }
+  .mn-bars__bar[data-value]::before { content: attr(data-value); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: var(--mn-1); font-size: 11px; font-weight: var(--mn-weight-semibold); color: var(--mn-muted); white-space: nowrap; }
+  .mn-hbars { display: grid; grid-template-columns: minmax(56px, max-content) minmax(0, 1fr) max-content; align-items: center; gap: var(--mn-3); font-size: var(--mn-fs-sm); }
+  .mn-hbars__row { display: contents; }
+  .mn-hbars__row > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mn-hbars__track { height: 10px; border-radius: var(--mn-pill); background: var(--mn-surface-2); overflow: hidden; }
+  .mn-hbars__track > span { display: block; height: 100%; width: var(--mn-v, 50%); background: var(--mn-accent); border-radius: inherit; }
+  .mn-hbars__value { font-variant-numeric: tabular-nums; font-weight: var(--mn-weight-semibold); text-align: right; }
+
+  /* accordion / FAQ */
+  .mn-accordion { border-bottom: var(--mn-border) solid var(--mn-line); }
+  .mn-accordion:first-of-type { border-top: var(--mn-border) solid var(--mn-line); }
+  .mn-accordion > summary { display: flex; justify-content: space-between; align-items: center; gap: var(--mn-4); padding: var(--mn-4) 2px; cursor: pointer; font-weight: var(--mn-weight-semibold); list-style: none; min-height: 52px; }
+  .mn-accordion > summary::-webkit-details-marker { display: none; }
+  .mn-accordion > summary::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid var(--mn-muted); border-bottom: 2px solid var(--mn-muted); transform: rotate(45deg) translateY(-3px); transition: transform var(--mn-med) var(--mn-ease); }
+  .mn-accordion[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .mn-accordion > :not(summary) { padding: 0 2px var(--mn-4); color: var(--mn-muted); }
+
+  /* tooltip: data-mn-tooltip="Text" — visual hint only; the element still needs its own accessible name */
+  [data-mn-tooltip] { position: relative; }
+  [data-mn-tooltip]::after {
+    content: attr(data-mn-tooltip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translate(-50%, 4px);
+    background: var(--mn-ink); color: var(--mn-bg); font: var(--mn-weight-medium) 12px/1.3 var(--mn-font-sans); padding: 6px 9px; border-radius: var(--mn-r-xs);
+    white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--mn-fast), transform var(--mn-fast); z-index: var(--mn-z-menu);
+  }
+  [data-mn-tooltip]:hover::after, [data-mn-tooltip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+  [data-mn-tooltip-pos="bottom"]::after { bottom: auto; top: calc(100% + 8px); }
+}

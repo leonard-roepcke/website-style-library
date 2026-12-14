@@ -1,0 +1,14 @@
+{
+  "name": "moss-night",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Slot-in UI library: plain CSS + small JS, themeable, day/night, phone to laptop.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "files": ["dist"],
+  "repository": "github:leonard-roepcke/website-style-library"
+}

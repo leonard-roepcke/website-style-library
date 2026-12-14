@@ -1,0 +1,5 @@
+/* Cascade order. Declared once, first, so every file below (and any theme or add-on loaded later)
+   slots into the right place. Anything a project writes OUTSIDE these layers wins automatically —
+   no specificity fights, no !important needed. Projects that use their own layers can write
+   `@layer mn, app;` to put the library first. */
+@layer mn.reset, mn.foundation, mn.theme, mn.base, mn.layout, mn.components, mn.utilities, mn.addons;

@@ -54,15 +54,19 @@ Headings `h1`–`h6`, `p`, `a`, `code`, `hr` are styled automatically.
 <h1 class="mn-display">Big hero number or title</h1>
 <p class="mn-lead">Intro paragraph, larger and muted.</p>
 
-<!-- Marker highlight: 1–3 key words per page. Animates in when scrolled into view. -->
-<h2>Do the <mark class="mn-mark">one thing</mark> first.</h2>
-
-<!-- Slow gradient text: max once per page -->
-<span class="mn-gradient-text">Moss &amp; Night</span>
+<!-- Plain highlight, e.g. a search match. Flat, no animation. -->
+<p>Found in <mark>exercise sheet 7</mark>.</p>
 
 <kbd class="mn-kbd">Ctrl K</kbd>
 <pre class="mn-code">code block</pre>
 ```
+
+Figures in tables, `<time>`, `<output>`, stat values, prices and summaries use tabular figures automatically.
+For any other number that changes or gets compared, add `mn-nums`.
+
+**Not in the core:** `mn-mark` (marker swipe) and `mn-gradient-text`. They live in
+`dist/addons/campaign.css` and are only for a one-off campaign page that explicitly asks for them —
+never in app UI, dashboards, forms or docs.
 
 ---
 
@@ -144,10 +148,10 @@ MN.success(btn);              // morphs into a ✓, resets after 2.2s
 ```
 `mn-choice--top` aligns the box to the first line of long labels.
 
-### Theme toggle (sun / moon)
+### Theme toggle (light / dark)
 ```html
-<label class="mn-theme-toggle" title="Day / night">
-  <input type="checkbox" data-mn-theme-toggle aria-label="Night mode">
+<label class="mn-theme-toggle" title="Light / dark">
+  <input type="checkbox" data-mn-theme-toggle aria-label="Dark mode">
   <span class="mn-theme-toggle__track"></span>
 </label>
 ```
@@ -242,15 +246,15 @@ Variants: `mn-card--flush` (no padding), `mn-card--muted` (subtle fill), `mn-car
 ### Profile
 ```html
 <div class="mn-card mn-profile">                 <!-- add mn-profile--row for the horizontal version -->
-  <span class="mn-avatar mn-avatar--lg">L</span>
-  <span class="mn-profile__name">Leo K.</span>
+  <span class="mn-avatar mn-avatar--lg">SW</span>
+  <span class="mn-profile__name">Sam Weber</span>
   <span class="mn-profile__meta">Informatik · Konstanz</span>
   <div class="mn-row"><button class="mn-btn mn-btn--secondary mn-btn--sm">Message</button></div>
 </div>
 ```
 
 ### Avatar
-`<span class="mn-avatar">LK</span>` · sizes `--sm` `--lg` `--xl` · `--soft` (tinted) · with photo: `<span class="mn-avatar"><img src="…" alt=""></span>` · stacked: wrap in `mn-avatar-group`.
+`<span class="mn-avatar">SW</span>` (neutral) · sizes `--sm` `--lg` `--xl` · `--soft` (tinted) · `--accent` (solid) · with photo: `<span class="mn-avatar"><img src="…" alt=""></span>` · stacked: wrap in `mn-avatar-group`.
 
 ### Empty state
 ```html
@@ -446,6 +450,8 @@ Max 5 items.
   <nav class="mn-bottombar" aria-label="Main"> … </nav>
 </div>
 ```
+Always keep the `<span class="mn-sidenav__label">` text: on the tablet rail it is hidden visually but it is
+still the link's accessible name. `data-mn-tooltip` is only a visual hint.
 `mn-side-only` hides an element in the tablet icon rail.
 
 ---
@@ -457,7 +463,7 @@ Max 5 items.
 <div class="mn-menu mn-menu--end" data-mn-menu>          <!-- --end: align right, --up: open upwards -->
   <button class="mn-icon-btn" aria-label="Options"><i data-mn-icon="more"></i></button>
   <div class="mn-menu__list" role="menu">
-    <p class="mn-menu__head">Signed in as leo@example.com</p>
+    <p class="mn-menu__head">Signed in as sam.weber@example.com</p>
     <button class="mn-menu__item" role="menuitem"><i data-mn-icon="edit"></i>Rename</button>
     <div class="mn-menu__sep"></div>
     <button class="mn-menu__item mn-menu__item--danger" role="menuitem"><i data-mn-icon="trash"></i>Delete</button>
@@ -512,19 +518,26 @@ A form can be the box: `<form class="mn-modal__box mn-form" data-mn-validate="pr
 ```html
 <!-- hero -->
 <section class="mn-container mn-hero">            <!-- mn-hero--center for centered -->
-  <h1 class="mn-hero__title">Plan your week. <mark class="mn-mark">Then live it.</mark></h1>
-  <p class="mn-hero__lead">One sentence on what it is.</p>
-  <div class="mn-row"><a class="mn-btn mn-btn--lg" href="#">Start free</a><a class="mn-btn mn-btn--secondary mn-btn--lg" href="#">See demo</a></div>
+  <span class="mn-eyebrow">Weekly planner for students</span>     <!-- optional: what it is, plainly -->
+  <h1 class="mn-hero__title">Lectures, shifts and training in one week view</h1>
+  <p class="mn-hero__lead">What it does, for whom, and one concrete detail. No slogans.</p>
+  <div class="mn-row"><a class="mn-btn mn-btn--lg" href="#">Create account</a><a class="mn-btn mn-btn--secondary mn-btn--lg" href="#">Open the demo</a></div>
 </section>
 
 <!-- section heading -->
-<div class="mn-section__head mn-section__head--center"><h2>Simple pricing</h2><p>Start free.</p></div>
+<div class="mn-section__head"><h2>Pricing</h2><p>Prices include VAT.</p></div>
 
-<!-- feature -->
-<div class="mn-feature"><div class="mn-feature__icon"><i data-mn-icon="calendar"></i></div><h3>One calendar</h3><p>Short text.</p></div>
+<!-- what the product does: facts list (preferred over icon-card grids) -->
+<dl class="mn-facts">
+  <div><dt>Timetable import</dt><dd>Reads any .ics link every six hours. Never writes back.</dd></div>
+  <div><dt>Export</dt><dd>CSV and .ics from Settings → Data.</dd></div>
+</dl>
 
-<!-- call to action band -->
-<div class="mn-cta"><h2>Ready?</h2><p>Short line.</p><div class="mn-row"><a class="mn-btn" href="#">Start</a><a class="mn-btn mn-btn--secondary" href="#">Contact</a></div></div>
+<!-- feature (when a grid really fits; icon optional, shown in muted ink) -->
+<div class="mn-feature"><h3>Offline</h3><p>Changes sync when the device is online again.</p></div>
+
+<!-- call to action: bordered by default; mn-cta--accent for at most one loud block per page -->
+<div class="mn-cta"><h2>Try it with your own data</h2><p>The free plan has no time limit.</p><div class="mn-row"><a class="mn-btn" href="#">Create account</a><a class="mn-btn mn-btn--secondary" href="#">Contact sales</a></div></div>
 
 <!-- image / screenshot frame -->
 <div class="mn-media"><img src="…" alt="…"></div>
@@ -546,7 +559,7 @@ A form can be the box: `<form class="mn-modal__box mn-form" data-mn-validate="pr
   </div>
   <div class="mn-grid mn-grid--3">
     <div class="mn-card mn-price mn-price--featured">
-      <span class="mn-badge mn-badge--accent">Most chosen</span>
+      <span class="mn-badge mn-badge--accent">Recommended</span>
       <span class="mn-price__name">Plus</span>
       <span class="mn-price__amount"><span data-mn-monthly="€4" data-mn-yearly="€40">€4</span><span class="mn-price__period" data-mn-monthly=" / month" data-mn-yearly=" / year"> / month</span></span>
       <span class="mn-price__desc">Who it's for.</span>
@@ -582,4 +595,5 @@ menu sun moon bell upload download file folder trash edit more logout lock mail 
 star heart clock filter external info alert check-circle leaf grid list copy eye globe zap
 shield book inbox sparkle target phone laptop code layers dumbbell coffee refresh
 ```
-`MN.icons` returns the list at runtime. Need another icon? Ask the owner — it gets added to the set.
+`MN.icons` returns the list at runtime. Icons label things; they are not decoration. Don't use `sparkle` or `zap`
+to mean "smart" or "fast". Need another icon? Ask the owner — it gets added to the set.

@@ -1,0 +1,21 @@
+/* =========================================================
+   TEXT PRIMITIVES: icons, code, kbd, divider
+   (Decorative text effects live in addons/campaign.css, not here.)
+   ========================================================= */
+@layer mn.components {
+  /* icons — filled in by moss-night.js from <i data-mn-icon="name"></i> */
+  .mn-icon { width: 1.25em; height: 1.25em; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.25em; }
+  [data-mn-icon] { display: inline-flex; }
+
+  .mn-divider { border: 0; border-top: var(--mn-border) solid var(--mn-line); margin: var(--mn-5) 0; }
+
+  .mn-code {
+    display: block; overflow-x: auto; margin: 0;
+    background: var(--mn-surface-2); border: var(--mn-border) solid var(--mn-line); border-radius: var(--mn-r);
+    padding: var(--mn-4); font: var(--mn-fs-xs)/1.6 var(--mn-font-mono); white-space: pre; tab-size: 2;
+  }
+  .mn-kbd {
+    display: inline-block; font: var(--mn-weight-medium) 12px/1 var(--mn-font-sans); color: var(--mn-muted); background: var(--mn-surface-2);
+    border: var(--mn-border) solid var(--mn-line); border-bottom-width: 2px; border-radius: var(--mn-r-xs); padding: var(--mn-1) 6px;
+  }
+}

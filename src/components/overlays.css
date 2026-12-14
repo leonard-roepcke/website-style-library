@@ -1,0 +1,73 @@
+/* =========================================================
+   OVERLAYS: menus, popovers, modal, drawer, toasts
+   Shadows are allowed here (and only here): these float.
+   ========================================================= */
+@layer mn.components {
+  /* dropdown menu: <div class="mn-menu" data-mn-menu><button>…</button><div class="mn-menu__list">…</div></div> */
+  .mn-menu { position: relative; display: inline-block; }
+  .mn-menu__list, .mn-popover {
+    position: absolute; top: calc(100% + 6px); left: 0; z-index: var(--mn-z-menu); min-width: 220px; max-width: min(320px, calc(100vw - 24px));
+    background: var(--mn-surface); border: var(--mn-border) solid var(--mn-line); border-radius: var(--mn-r); box-shadow: var(--mn-shadow);
+    padding: 6px; display: none; transform-origin: top left;
+  }
+  .mn-menu--end .mn-menu__list, .mn-menu--end .mn-popover { left: auto; right: 0; transform-origin: top right; }
+  .mn-menu--up .mn-menu__list, .mn-menu--up .mn-popover { top: auto; bottom: calc(100% + 6px); }
+  .mn-menu.is-open .mn-menu__list, .mn-menu.is-open .mn-popover { display: block; animation: mn-pop var(--mn-fast) var(--mn-ease); }
+  .mn-popover { padding: var(--mn-4); min-width: 260px; }
+  @keyframes mn-pop { from { opacity: 0; translate: 0 -4px; } }
+  .mn-menu__item {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 10px; border-radius: var(--mn-r-sm);
+    border: 0; background: none; color: var(--mn-ink); text-decoration: none; font: var(--mn-weight-medium) var(--mn-fs-md) var(--mn-font-sans); text-align: left; cursor: pointer;
+  }
+  .mn-menu__item:hover, .mn-menu__item:focus-visible { background: var(--mn-hover); color: var(--mn-ink); }
+  .mn-menu__item:focus-visible { outline: var(--mn-focus-width) solid var(--mn-focus); outline-offset: -2px; }
+  .mn-menu__item .mn-icon { width: 18px; height: 18px; color: var(--mn-muted); }
+  .mn-menu__item--danger, .mn-menu__item--danger .mn-icon { color: var(--mn-danger); }
+  .mn-menu__sep { height: 1px; background: var(--mn-line); margin: 6px var(--mn-1); }
+  .mn-menu__head { padding: var(--mn-2) 10px; margin: 0; font-size: var(--mn-fs-sm); color: var(--mn-muted); }
+
+  /* modal: <dialog class="mn-modal"> — open with data-mn-open="#id" or MN.open('#id') */
+  .mn-modal, .mn-drawer { border: 0; padding: 0; background: transparent; color: var(--mn-ink); max-width: none; max-height: none; overflow: visible; }
+  .mn-modal::backdrop, .mn-drawer::backdrop { background: var(--mn-backdrop); }
+  .mn-modal[open] { animation: mn-modal-in var(--mn-med) var(--mn-ease); }
+  @keyframes mn-modal-in { from { opacity: 0; translate: 0 8px; } }
+  .mn-modal__box { width: min(var(--mn-modal-w, 480px), calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow-y: auto; background: var(--mn-surface); border: var(--mn-border) solid var(--mn-line); border-radius: var(--mn-r-lg); box-shadow: var(--mn-shadow); padding: clamp(20px, 3vw, 28px); }
+  .mn-modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--mn-3); margin-bottom: var(--mn-2); }
+  .mn-modal__head h2 { font-size: var(--mn-fs-xl); margin: 0; }
+  .mn-modal__head .mn-icon-btn { margin: -8px -8px 0 0; }
+  .mn-modal__body { color: var(--mn-muted); }
+  .mn-modal__foot { display: flex; gap: var(--mn-2); justify-content: flex-end; flex-wrap: wrap; margin-top: var(--mn-5); }
+  .mn-modal--wide { --mn-modal-w: 720px; }
+  /* drawer (phone menu, side panels) */
+  .mn-drawer[open] { margin: 0 0 0 auto; height: 100%; }
+  .mn-drawer__box { height: 100%; width: min(360px, 88vw); background: var(--mn-surface); border-left: var(--mn-border) solid var(--mn-line); padding: var(--mn-4) var(--mn-5) var(--mn-6); overflow-y: auto; display: flex; flex-direction: column; gap: var(--mn-4); animation: mn-drawer-in var(--mn-med) var(--mn-ease); }
+  @keyframes mn-drawer-in { from { translate: 100% 0; } }
+  .mn-drawer__head { display: flex; justify-content: space-between; align-items: center; }
+  .mn-drawer__nav { display: grid; gap: 2px; }
+  .mn-drawer__nav a { display: flex; align-items: center; min-height: 52px; padding: 0 var(--mn-3); border-radius: var(--mn-r-sm); color: var(--mn-ink); text-decoration: none; font-size: var(--mn-fs-lg); font-weight: var(--mn-weight-medium); }
+  .mn-drawer__nav a:hover { background: var(--mn-hover); color: var(--mn-ink); }
+  .mn-drawer__nav a[aria-current="page"] { background: var(--mn-accent-soft); }
+  html.mn-no-scroll { overflow: hidden; }
+
+  /* toasts: MN.toast("Saved") */
+  .mn-toasts { position: fixed; right: var(--mn-4); bottom: calc(var(--mn-4) + var(--mn-toast-offset, 0px) + env(safe-area-inset-bottom, 0px)); z-index: var(--mn-z-toast); display: grid; gap: var(--mn-2); width: min(360px, calc(100vw - 32px)); pointer-events: none; }
+  @media (max-width: 599px) { .mn-toasts { left: var(--mn-4); right: var(--mn-4); width: auto; } }
+  .mn-toast {
+    pointer-events: auto; display: flex; align-items: center; gap: var(--mn-3); padding: var(--mn-3) 10px var(--mn-3) var(--mn-4);
+    background: var(--mn-ink); color: var(--mn-bg); border-radius: var(--mn-r); box-shadow: var(--mn-shadow); font-size: var(--mn-fs-sm); font-weight: var(--mn-weight-medium);
+    animation: mn-toast-in var(--mn-med) var(--mn-ease);
+  }
+  .mn-toast.is-leaving { animation: mn-toast-out var(--mn-fast) ease forwards; }
+  @keyframes mn-toast-in { from { opacity: 0; translate: 0 8px; } }
+  @keyframes mn-toast-out { to { opacity: 0; } }
+  .mn-toast__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--mn-bg); opacity: 0.6; }
+  .mn-toast--success .mn-toast__dot { background: var(--mn-success); opacity: 1; }
+  .mn-toast--danger .mn-toast__dot { background: var(--mn-danger); opacity: 1; }
+  .mn-toast--warning .mn-toast__dot { background: var(--mn-warning); opacity: 1; }
+  .mn-toast__msg { flex: 1; }
+  .mn-toast__action { border: 0; background: none; color: inherit; font-weight: var(--mn-weight-bold); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px var(--mn-2); border-radius: var(--mn-r-xs); }
+  .mn-toast__close { display: grid; place-items: center; border: 0; background: none; color: inherit; opacity: 0.7; cursor: pointer; width: 32px; height: 32px; border-radius: var(--mn-r-xs); }
+  .mn-toast__close .mn-icon { width: 16px; height: 16px; }
+  .mn-toast__close:hover { opacity: 1; }
+  .mn-toast :focus-visible { outline-color: var(--mn-bg); }
+}

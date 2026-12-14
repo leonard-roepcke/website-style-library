@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Moss &amp; Night — style library</title>
-<meta name="description" content="Moss & Night: one calm, slot-in style library for websites and apps. Plain CSS + small JS, day and night mode, every screen size.">
-<link rel="stylesheet" href="dist/moss-night.css">
+<meta name="description" content="Moss & Night: a themeable component library for websites and apps. Plain CSS + a small script, light and dark mode, phone to laptop.">
+<link rel="stylesheet" href="dist/moss-night.css" id="mn-css">
 <script src="dist/moss-night.js"></script>
 </head>
 <body>
+<a class="mn-skip" href="#top">Skip to content</a>
 <!-- DOCS / SHOWCASE: every component with a live example and copy-paste code. -->
 <header class="mn-header">
   <div class="mn-container mn-container--wide mn-header__inner">
     <a class="mn-logo" href="#top"><span class="mn-logo__mark"><i data-mn-icon="leaf"></i></span>Moss &amp; Night</a>
     <nav class="mn-header__nav" aria-label="Main">
-      <a href="#start">Start</a><a href="#templates">Templates</a><a href="#components">Components</a><a href="https://github.com/leonard-roepcke/website-style-library/blob/main/AGENTS.md">AI guide</a>
+      <a href="#start">Start</a><a href="#templates">Templates</a><a href="#components">Components</a><a href="https://github.com/leonard-roepcke/website-style-library/blob/main/AGENTS.md">Agent rules</a>
     </nav>
     <div class="mn-header__actions">
-      <label class="mn-theme-toggle" title="Day / night"><input type="checkbox" data-mn-theme-toggle aria-label="Night mode"><span class="mn-theme-toggle__track"></span></label>
+      <label class="mn-theme-toggle" title="Light / dark"><input type="checkbox" data-mn-theme-toggle aria-label="Dark mode"><span class="mn-theme-toggle__track"></span></label>
       <a class="mn-btn mn-btn--secondary mn-laptop-up" href="https://github.com/leonard-roepcke/website-style-library">GitHub<i data-mn-icon="external"></i></a>
       <button class="mn-icon-btn mn-header__menu" data-mn-open="#menu" aria-label="Open menu"><i data-mn-icon="menu"></i></button>
     </div>
@@ -33,39 +34,35 @@
 
 <main id="top">
   <section class="mn-container mn-container--wide mn-hero">
-    <div class="mn-split" style="--mn-split:1.1fr .9fr">
+    <div class="mn-split mn-split--top" style="--mn-split:1.2fr .8fr">
       <div>
-        <h1 class="mn-hero__title">One calm style. <mark class="mn-mark">Every project.</mark></h1>
-        <p class="mn-hero__lead">Moss &amp; Night is a slot-in library for websites and apps: plain CSS + a small script, day and night mode, phone to laptop. You pick components — the styling is already decided.</p>
-        <div class="mn-row"><a class="mn-btn mn-btn--lg" href="#start">Get started<i data-mn-icon="arrow-right"></i></a><a class="mn-btn mn-btn--secondary mn-btn--lg" href="#templates">See templates</a></div>
+        <span class="mn-eyebrow">Version 2.0.0 · MIT</span>
+        <h1 class="mn-hero__title">A component library you theme once and reuse everywhere</h1>
+        <p class="mn-hero__lead">Plain CSS in cascade layers and one small script. Structure (spacing, sizes, motion) is fixed in the foundation; colors and fonts come from a theme you can swap per project or per company.</p>
+        <div class="mn-row"><a class="mn-btn mn-btn--lg" href="#start">Install</a><a class="mn-btn mn-btn--secondary mn-btn--lg" href="#templates">Templates</a></div>
       </div>
-      <div class="mn-card mn-stack mn-gap-4">
-        <div class="mn-row mn-row--between"><span class="mn-stat__label">This library</span><span class="mn-badge mn-badge--soft">v1.0.1</span></div>
-        <div class="mn-grid mn-grid--2 mn-gap-3">
-          <div class="mn-stat"><span class="mn-stat__value" id="count-c">60+</span><span class="mn-stat__label">components</span></div>
-          <div class="mn-stat"><span class="mn-stat__value">2</span><span class="mn-stat__label">files to add</span></div>
-          <div class="mn-stat"><span class="mn-stat__value">0</span><span class="mn-stat__label">dependencies</span></div>
-          <div class="mn-stat"><span class="mn-stat__value">5</span><span class="mn-stat__label">page templates</span></div>
-        </div>
-        <div class="mn-progress" aria-hidden="true"><span style="--mn-v:100%"></span></div>
-        <p class="mn-small mn-muted" style="margin:0">Flip the sun/moon switch in the header — everything follows.</p>
-      </div>
+      <dl class="mn-facts">
+        <div><dt>Files</dt><dd>One CSS bundle, one script. No build step for consumers.</dd></div>
+        <div><dt>Themes</dt><dd>Moss &amp; Night, Neutral, or your own from the template.</dd></div>
+        <div><dt>Browsers</dt><dd>Current Chrome, Edge, Firefox, Safari (cascade layers, <code>:has()</code>, <code>color-mix()</code>).</dd></div>
+        <div><dt>Accessibility</dt><dd>Keyboard support, visible focus, reduced motion, forced colors.</dd></div>
+      </dl>
     </div>
   </section>
 
   <section class="mn-section mn-section--alt" id="start">
     <div class="mn-container mn-container--wide">
-      <div class="mn-section__head"><h2>Get started</h2><p>Two lines in your page's &lt;head&gt;. That's the whole install.</p></div>
+      <div class="mn-section__head"><h2>Install</h2><p>Two tags in the page's &lt;head&gt;. Pin the exact version for anything in production.</p></div>
       <div class="mn-grid mn-grid--2 mn-gap-5">
         <div class="mn-stack mn-gap-3">
-          <h3>1 · Add the library</h3>
-<pre class="mn-code" id="install">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/leonard-roepcke/website-style-library@1/dist/moss-night.css"&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/leonard-roepcke/website-style-library@1/dist/moss-night.js"&gt;&lt;/script&gt;</pre>
+          <h3>1. Add the files</h3>
+<pre class="mn-code" id="install">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/leonard-roepcke/website-style-library@2.0.0/dist/moss-night.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/leonard-roepcke/website-style-library@2.0.0/dist/moss-night.js"&gt;&lt;/script&gt;</pre>
           <div><button class="mn-btn mn-btn--secondary mn-btn--sm" data-mn-copy="#install"><i data-mn-icon="copy"></i>Copy</button></div>
-          <p class="mn-small mn-muted"><code>@1</code> means “newest 1.x” — you get fixes, never breaking changes.</p>
+          <p class="mn-small mn-muted"><code>@2.0.0</code> never changes. <code>@2</code> follows the newest 2.x: fine for personal projects, not for company sites. See <a href="https://github.com/leonard-roepcke/website-style-library/blob/main/docs/versioning.md">versioning</a>.</p>
         </div>
         <div class="mn-stack mn-gap-3">
-          <h3>2 · Tell your AI</h3>
+          <h3>2. Point your coding agent at the rules</h3>
 <pre class="mn-code" id="ai-line">## UI
 Use the Moss &amp; Night library for ALL styling:
 https://github.com/leonard-roepcke/website-style-library
@@ -79,13 +76,13 @@ Read its AGENTS.md before writing any UI.</pre>
 
   <section class="mn-section" id="templates">
     <div class="mn-container mn-container--wide">
-      <div class="mn-section__head"><h2>Templates</h2><p>Whole pages built only from library parts. Open one, resize the window, flip day and night.</p></div>
+      <div class="mn-section__head"><h2>Templates</h2><p>Whole pages built only from library parts, with sample content.</p></div>
       <div class="mn-grid mn-grid--3">
-        <a class="mn-card mn-feature" href="templates/dashboard.html"><div class="mn-feature__icon"><i data-mn-icon="grid"></i></div><h3>Life dashboard</h3><p>App shell, stats, tasks, charts, table, modal form.</p></a>
-        <a class="mn-card mn-feature" href="templates/landing.html"><div class="mn-feature__icon"><i data-mn-icon="globe"></i></div><h3>Landing + pricing</h3><p>Hero, features, pricing toggle, comparison, FAQ, footer.</p></a>
-        <a class="mn-card mn-feature" href="templates/account.html"><div class="mn-feature__icon"><i data-mn-icon="lock"></i></div><h3>Account &amp; checkout</h3><p>Email code login, sign-up wizard, plan picker, payment.</p></a>
-        <a class="mn-card mn-feature" href="templates/settings.html"><div class="mn-feature__icon"><i data-mn-icon="settings"></i></div><h3>Settings</h3><p>Profile, billing, invoices, switches, danger zone.</p></a>
-        <a class="mn-card mn-feature" href="templates/404.html"><div class="mn-feature__icon"><i data-mn-icon="alert"></i></div><h3>Not found</h3><p>Friendly error page with search.</p></a>
+        <a class="mn-card mn-feature" href="templates/dashboard.html"><h3>Life dashboard</h3><p>App shell, stats, tasks, charts, table, modal form.</p></a>
+        <a class="mn-card mn-feature" href="templates/landing.html"><h3>Landing + pricing</h3><p>Hero, features, pricing toggle, comparison, FAQ, footer.</p></a>
+        <a class="mn-card mn-feature" href="templates/account.html"><h3>Account &amp; checkout</h3><p>Email code login, sign-up wizard, plan picker, payment.</p></a>
+        <a class="mn-card mn-feature" href="templates/settings.html"><h3>Settings</h3><p>Profile, billing, invoices, switches, danger zone.</p></a>
+        <a class="mn-card mn-feature" href="templates/404.html"><h3>Not found</h3><p>Error page with search.</p></a>
       </div>
     </div>
   </section>
@@ -101,12 +98,18 @@ Read its AGENTS.md before writing any UI.</pre>
 <!-- ================================================================ TOKENS -->
 <section class="mn-stack" id="c-tokens" data-title="Tokens">
   <h2>Tokens</h2>
-  <p class="mn-muted">Every color, size and space is a CSS variable. Use them for anything custom — never hard-coded values.</p>
+  <p class="mn-muted">Every color, size and space is a CSS variable. Structure tokens come from the foundation, colors and fonts from the theme. Switch the theme to see the same components in another brand.</p>
+  <div class="mn-row">
+    <div class="mn-segmented" role="radiogroup" aria-label="Theme preview" id="theme-pick">
+      <label><input type="radio" name="theme-pick" value="moss-night" checked><span>Moss &amp; Night</span></label>
+      <label><input type="radio" name="theme-pick" value="neutral"><span>Neutral</span></label>
+    </div>
+  </div>
   <div class="mn-grid" style="--mn-min:150px" id="swatches"></div>
   <div class="mn-grid mn-grid--3">
     <div class="mn-card"><h4>Spacing</h4><div class="mn-stack mn-gap-2" id="spaces"></div></div>
     <div class="mn-card"><h4>Radius</h4><div class="mn-row"><div style="width:56px;height:56px;border:1.5px solid var(--mn-ink);border-radius:var(--mn-r-xs)"></div><div style="width:56px;height:56px;border:1.5px solid var(--mn-ink);border-radius:var(--mn-r-sm)"></div><div style="width:56px;height:56px;border:1.5px solid var(--mn-ink);border-radius:var(--mn-r)"></div><div style="width:56px;height:56px;border:1.5px solid var(--mn-ink);border-radius:var(--mn-r-lg)"></div></div><p class="mn-small mn-muted">--mn-r-xs · -sm · --mn-r · -lg</p></div>
-    <div class="mn-card"><h4>Type</h4><p style="font-size:var(--mn-fs-3xl);line-height:1.1;margin:0;font-weight:600">Aa 3xl</p><p style="font-size:var(--mn-fs-xl);margin:0;font-weight:600">Aa xl</p><p style="margin:0">Aa base 16</p><p class="mn-small mn-muted" style="margin:0">Aa sm 14 · Outfit only</p></div>
+    <div class="mn-card"><h4>Type</h4><p style="font-size:var(--mn-fs-3xl);line-height:1.1;margin:0;font-weight:600">Aa 3xl</p><p style="font-size:var(--mn-fs-xl);margin:0;font-weight:600">Aa xl</p><p style="margin:0">Aa base 16</p><p class="mn-small mn-muted" style="margin:0">Aa sm 14 · <code>--mn-font-sans</code> / <code>-display</code> / <code>-mono</code></p></div>
   </div>
 </section>
 
@@ -205,7 +208,7 @@ Read its AGENTS.md before writing any UI.</pre>
 <label class="mn-choice"><input class="mn-radio" type="radio" name="d-r" checked>Monthly</label>
 <label class="mn-choice"><input class="mn-radio" type="radio" name="d-r">Yearly</label>
 <label class="mn-choice"><input class="mn-switch" type="checkbox" role="switch" checked>Notifications</label>
-<label class="mn-theme-toggle"><input type="checkbox" data-mn-theme-toggle aria-label="Night mode"><span class="mn-theme-toggle__track"></span></label>
+<label class="mn-theme-toggle"><input type="checkbox" data-mn-theme-toggle aria-label="Dark mode"><span class="mn-theme-toggle__track"></span></label>
     </div>
   </div>
   <div class="mn-card mn-stack" data-demo><h4>Segmented control, range</h4>
@@ -229,7 +232,7 @@ Read its AGENTS.md before writing any UI.</pre>
   <kbd class="mn-kbd"></kbd>
 </div>
     </div>
-    <p class="mn-small mn-muted">The code fires <code>mn:complete</code> with <code>detail.code</code>. Wrong code: <code>MN.otpError(el)</code> shakes it.</p>
+    <p class="mn-small mn-muted">The code fires <code>mn:complete</code> with <code>detail.code</code>. Wrong code: <code>MN.otpError(el)</code> clears it and announces the error.</p>
   </div>
   <div class="mn-card mn-stack" data-demo><h4>File drop zone, option cards</h4>
     <div data-live class="mn-grid mn-grid--2">
@@ -271,8 +274,8 @@ Read its AGENTS.md before writing any UI.</pre>
   <div data-mn-spark="3,5,4,7,6,9"></div>
 </div>
 <div class="mn-card mn-profile">
-  <span class="mn-avatar mn-avatar--lg">L</span>
-  <span class="mn-profile__name">Leo K.</span>
+  <span class="mn-avatar mn-avatar--lg">SW</span>
+  <span class="mn-profile__name">Sam Weber</span>
   <span class="mn-profile__meta">Informatik · Konstanz</span>
   <div class="mn-row"><button class="mn-btn mn-btn--secondary mn-btn--sm">Message</button></div>
 </div>
@@ -293,12 +296,12 @@ Read its AGENTS.md before writing any UI.</pre>
 <div class="mn-grid mn-grid--2">
   <div class="mn-card mn-price">
     <span class="mn-price__name">Free</span>
-    <span class="mn-price__amount">€0<span class="mn-price__period"> / forever</span></span>
+    <span class="mn-price__amount">€0</span>
     <ul class="mn-price__list"><li>Tasks</li><li class="is-off">Sync</li></ul>
-    <button class="mn-btn mn-btn--secondary mn-btn--block">Start free</button>
+    <button class="mn-btn mn-btn--secondary mn-btn--block">Create account</button>
   </div>
   <div class="mn-card mn-price mn-price--featured">
-    <span class="mn-badge mn-badge--accent">Most chosen</span>
+    <span class="mn-badge mn-badge--accent">Recommended</span>
     <span class="mn-price__name">Plus</span>
     <span class="mn-price__amount"><span data-mn-monthly="€4" data-mn-yearly="€40">€4</span><span class="mn-price__period" data-mn-monthly=" / month" data-mn-yearly=" / year"> / month</span></span>
     <ul class="mn-price__list"><li>Tasks</li><li>Sync</li></ul>
@@ -313,7 +316,7 @@ Read its AGENTS.md before writing any UI.</pre>
   <span class="mn-badge">Default</span><span class="mn-badge mn-badge--accent">Accent</span><span class="mn-badge mn-badge--soft">Soft</span>
   <span class="mn-badge mn-badge--success mn-badge--dot">Paid</span><span class="mn-badge mn-badge--warning mn-badge--dot">Due</span><span class="mn-badge mn-badge--danger">Failed</span><span class="mn-badge mn-badge--info">Info</span>
 </div>
-<div class="mn-avatar-group"><span class="mn-avatar">L</span><span class="mn-avatar mn-avatar--soft">M</span><span class="mn-avatar">J</span></div>
+<div class="mn-avatar-group"><span class="mn-avatar">SW</span><span class="mn-avatar">MK</span><span class="mn-avatar">JB</span></div>
 <div class="mn-alert mn-alert--success"><i data-mn-icon="check-circle"></i><div><strong>Saved</strong>Your changes are live.</div></div>
 <div class="mn-alert mn-alert--danger"><i data-mn-icon="alert"></i><div><strong>Payment failed</strong>Check your card details.</div></div>
     </div>
@@ -471,29 +474,29 @@ Read its AGENTS.md before writing any UI.</pre>
 </section>
 
 <!-- ================================================================ TEXT + BLOCKS -->
-<section class="mn-stack" id="c-text" data-title="Text & blocks">
-  <h2>Text accents &amp; page blocks</h2>
-  <div class="mn-card mn-stack" data-demo><h4>Marker highlight, slow gradient text</h4>
-    <div data-live>
-<h3>Do the <mark class="mn-mark">one thing</mark> first.</h3>
-<p class="mn-display mn-gradient-text" style="margin:0">Moss &amp; Night</p>
+<section class="mn-stack" id="c-text" data-title="Text &amp; blocks">
+  <h2>Text &amp; page blocks</h2>
+  <div class="mn-card mn-stack" data-demo><h4>Text</h4>
+    <div data-live class="mn-stack mn-gap-3">
+<p class="mn-lead" style="margin:0">Lead paragraph: larger and muted, for the first lines under a title.</p>
+<p style="margin:0">Search results can <mark>highlight the match</mark>. Press <kbd class="mn-kbd">Ctrl K</kbd> to search. Totals use tabular figures: <span class="mn-nums">€1,204.50</span>.</p>
     </div>
+    <p class="mn-small mn-muted">Marker swipes and gradient headlines are not in the core. They live in <code>dist/addons/campaign.css</code> for the rare campaign page that asks for them.</p>
   </div>
-  <div class="mn-card mn-stack" data-demo><h4>Feature, call to action, FAQ</h4>
+  <div class="mn-card mn-stack" data-demo><h4>Facts list, call to action, FAQ</h4>
     <div data-live class="mn-stack mn-gap-5">
-<div class="mn-feature">
-  <div class="mn-feature__icon"><i data-mn-icon="zap"></i></div>
-  <h3>Fast by default</h3>
-  <p>Two files, no build step.</p>
-</div>
+<dl class="mn-facts">
+  <div><dt>Offline</dt><dd>Changes are stored on the device and sync when it is online again.</dd></div>
+  <div><dt>Export</dt><dd>CSV and .ics from Settings → Data.</dd></div>
+</dl>
 <div class="mn-cta">
-  <h2>Ready when you are.</h2>
-  <p>Start free, upgrade later.</p>
-  <div class="mn-row"><a class="mn-btn" href="#">Start free</a><a class="mn-btn mn-btn--secondary" href="#">Talk to us</a></div>
+  <h2>Try it with your own data</h2>
+  <p>The free plan has no time limit.</p>
+  <div class="mn-row"><a class="mn-btn" href="#">Create account</a><a class="mn-btn mn-btn--secondary" href="#">Read the docs</a></div>
 </div>
 <div>
-  <details class="mn-accordion" open><summary>Is it free?</summary><p>Yes.</p></details>
-  <details class="mn-accordion"><summary>Does it work offline?</summary><p>Copy the two files into your project.</p></details>
+  <details class="mn-accordion" open><summary>Can I cancel any time?</summary><p>Yes, from Settings → Billing. You keep read access to your data.</p></details>
+  <details class="mn-accordion"><summary>Does it work offline?</summary><p>Yes. Changes sync when you're back online.</p></details>
 </div>
     </div>
   </div>
@@ -532,7 +535,7 @@ Read its AGENTS.md before writing any UI.</pre>
     const a = document.createElement("a"); a.href = "#" + s.id; a.textContent = s.dataset.title; toc.append(a);
     dt.append(a.cloneNode(true));
   });
-  const vars = ["bg","surface","surface-2","ink","muted","line","line-strong","accent","accent-soft","danger","success","warning","info","highlight"];
+  const vars = ["bg","surface","surface-2","ink","muted","line","line-strong","accent","accent-soft","danger","success","warning","info"];
   document.getElementById("swatches").innerHTML = vars.map(v => `<div class="mn-card" style="padding:10px"><div style="height:44px;border-radius:var(--mn-r-sm);background:var(--mn-${v});border:1px solid var(--mn-line)"></div><code class="mn-xs" style="display:block;margin-top:8px;background:none;padding:0">--mn-${v}</code></div>`).join("");
   document.getElementById("spaces").innerHTML = [1,2,3,4,5,6,7,8].map(n => `<div class="mn-row mn-gap-3 mn-row--nowrap"><code class="mn-xs" style="width:64px;flex:none;white-space:nowrap">--mn-${n}</code><span style="height:10px;width:var(--mn-${n});background:var(--mn-accent);border-radius:3px"></span></div>`).join("");
   const io = new IntersectionObserver(es => es.forEach(e => {
@@ -540,6 +543,9 @@ Read its AGENTS.md before writing any UI.</pre>
     toc.querySelectorAll("a").forEach(a => a.getAttribute("href") === "#" + e.target.id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   }), { rootMargin: "-30% 0px -60% 0px" });
   secs.forEach(s => io.observe(s));
+  // theme preview: swap the bundle (same components, different brand)
+  const css = document.getElementById("mn-css");
+  document.getElementById("theme-pick").addEventListener("change", e => { css.href = "dist/" + e.target.value + ".css"; });
 })();
 </script>
 </body>

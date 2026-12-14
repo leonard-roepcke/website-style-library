@@ -1,0 +1,114 @@
+/* =========================================================
+   FOUNDATION — structure only. No colors, no brand.
+   Every theme gets these. A theme MAY override a structural token
+   (e.g. sharper radii, a different font) but never needs to.
+   ========================================================= */
+@layer mn.foundation {
+  :root {
+    /* ---- font roles (themes set the families) */
+    --mn-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mn-font-display: var(--mn-font-sans);
+    --mn-font-mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    /* v1 names, kept as aliases */
+    --mn-font: var(--mn-font-sans);
+    --mn-mono: var(--mn-font-mono);
+
+    --mn-weight-regular: 400;
+    --mn-weight-medium: 500;
+    --mn-weight-semibold: 600;
+    --mn-weight-bold: 700;
+    --mn-heading-weight: var(--mn-weight-semibold);
+    --mn-heading-tracking: -0.015em;
+    --mn-display-tracking: -0.025em;
+    --mn-leading: 1.55;
+    --mn-leading-tight: 1.12;
+
+    /* ---- type scale */
+    --mn-fs-xs: 13px;
+    --mn-fs-sm: 14px;
+    --mn-fs-md: 15px;
+    --mn-fs-base: 16px;
+    --mn-fs-lg: 18px;
+    --mn-fs-xl: 22px;
+    --mn-fs-2xl: clamp(24px, 2.6vw, 30px);
+    --mn-fs-3xl: clamp(30px, 4vw, 42px);
+    --mn-fs-4xl: clamp(38px, 6vw, 64px);
+
+    /* ---- spacing scale (use these, never random px) */
+    --mn-1: 4px;
+    --mn-2: 8px;
+    --mn-3: 12px;
+    --mn-4: 16px;
+    --mn-5: 24px;
+    --mn-6: 32px;
+    --mn-7: 48px;
+    --mn-8: 64px;
+    --mn-9: 96px;
+
+    /* ---- shape */
+    --mn-r-xs: 6px;
+    --mn-r-sm: 10px;
+    --mn-r: 14px;
+    --mn-r-lg: 20px;
+    --mn-pill: 999px;
+    --mn-border: 1px;
+    --mn-border-strong: 1.5px;
+    --mn-focus-width: 2px;
+    --mn-focus-offset: 2px;
+
+    /* ---- control sizes (44px = minimum touch target) */
+    --mn-control-h: 44px;
+    --mn-control-h-sm: 36px;
+    --mn-control-h-lg: 52px;
+    --mn-field-h: 46px;
+
+    /* ---- motion. Reduced-motion users get 0s (see below). */
+    --mn-fast: 0.15s;
+    --mn-med: 0.3s;
+    --mn-slow: 0.45s;
+    --mn-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --mn-spin-speed: 0.7s;
+    --mn-hold: 1.2s; /* functional, not decorative: never reduced */
+
+    /* ---- stacking */
+    --mn-z-header: 40;
+    --mn-z-nav: 45;
+    --mn-z-menu: 60;
+    --mn-z-overlay: 80;
+    --mn-z-toast: 90;
+
+    /* ---- layout
+       Breakpoints can't be variables in media queries; they are fixed:
+       phone < 600px · tablet 600–899px · laptop ≥ 900px */
+    --mn-container: 1200px;
+    --mn-container-narrow: 760px;
+    --mn-container-wide: 1440px;
+    --mn-content-max: 1280px;
+    --mn-header-h: 64px;
+    --mn-side: 248px;
+    --mn-rail: 76px;
+    --mn-gutter: clamp(16px, 4vw, 32px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --mn-fast: 0s;
+      --mn-med: 0s;
+      --mn-slow: 0s;
+      --mn-spin-speed: 1.6s; /* spinners keep turning (they carry meaning), just slower */
+    }
+  }
+
+  /* Derived tokens: formulas over the theme colors. A theme may override any of them. */
+  :root {
+    --mn-accent-soft: color-mix(in srgb, var(--mn-accent) 13%, var(--mn-surface));
+    --mn-danger-soft: color-mix(in srgb, var(--mn-danger) 12%, var(--mn-surface));
+    --mn-success-soft: color-mix(in srgb, var(--mn-success) 13%, var(--mn-surface));
+    --mn-warning-soft: color-mix(in srgb, var(--mn-warning) 14%, var(--mn-surface));
+    --mn-info-soft: color-mix(in srgb, var(--mn-info) 12%, var(--mn-surface));
+    --mn-hover: color-mix(in srgb, var(--mn-ink) 7%, transparent);
+    --mn-focus: var(--mn-accent);
+    --mn-ring: 0 0 0 4px color-mix(in srgb, var(--mn-focus) 22%, transparent);
+    --mn-ring-danger: 0 0 0 4px color-mix(in srgb, var(--mn-danger) 20%, transparent);
+  }
+}

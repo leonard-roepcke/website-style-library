@@ -1,0 +1,60 @@
+/* =========================================================
+   THEME: Neutral — a plain, company-agnostic preset.
+   Cool greys, one blue accent, system fonts, tighter corners.
+   Exists to prove the foundation carries any brand, and as a
+   sane default for internal tools.
+   ========================================================= */
+@layer mn.theme {
+  :root {
+    /* structure overrides a brand may make */
+    --mn-r-xs: 4px;
+    --mn-r-sm: 6px;
+    --mn-r: 8px;
+    --mn-r-lg: 12px;
+    --mn-heading-tracking: -0.01em;
+
+    --mn-bg: #f6f7f9;
+    --mn-surface: #ffffff;
+    --mn-surface-2: #eef0f3;
+    --mn-ink: #15181d;
+    --mn-muted: #565e6b;
+    --mn-line: #dde1e7;
+    --mn-line-strong: #848c99;
+    --mn-accent: #2453c2;
+    --mn-accent-hover: #1d44a3;
+    --mn-on-accent: #ffffff;
+    --mn-danger: #c0362c;
+    --mn-success: #2b7a4b;
+    --mn-warning: #935c00;
+    --mn-info: #23698c;
+    --mn-on-status: #ffffff;
+    --mn-highlight: rgb(255 214 102 / 0.45);
+    --mn-shadow-sm: 0 1px 2px rgb(16 24 40 / 0.12);
+    --mn-shadow: 0 1px 3px rgb(16 24 40 / 0.08), 0 12px 28px rgb(16 24 40 / 0.12);
+    --mn-backdrop: rgb(15 18 25 / 0.5);
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    --mn-bg: #111317;
+    --mn-surface: #1a1d23;
+    --mn-surface-2: #16181d;
+    --mn-ink: #e8eaee;
+    --mn-muted: #9aa1ad;
+    --mn-line: #2b2f37;
+    --mn-line-strong: #656c7a;
+    --mn-accent: #8daeff;
+    --mn-accent-hover: #a8c1ff;
+    --mn-on-accent: #0b1222;
+    --mn-danger: #ff8a80;
+    --mn-success: #78cf98;
+    --mn-warning: #e8b660;
+    --mn-info: #74c0e4;
+    --mn-on-status: #0b1222;
+    --mn-highlight: rgb(141 174 255 / 0.3);
+    --mn-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --mn-shadow: 0 2px 6px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.5);
+    --mn-backdrop: rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+}

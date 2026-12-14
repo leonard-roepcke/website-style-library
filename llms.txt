@@ -1,29 +1,37 @@
 # Moss & Night
 
-> Slot-in UI style library: plain CSS + small JS, no dependencies, day/night mode, responsive (phone < 600px, tablet 600–899px, laptop ≥ 900px). Prefix `mn-`. Font Outfit. AI agents must build all UI from these components and only use `--mn-*` tokens for anything custom.
+> Themeable UI component library: plain CSS in @layer mn.* + one small JS file, no dependencies, light/dark, responsive (phone < 600px, tablet 600–899px, laptop ≥ 900px). Prefix `mn-`. Structure tokens (foundation) are separate from brand tokens (theme). AI agents must build all UI from these components, use only semantic `--mn-*` tokens for anything custom, and never add gradient text, glows, glass blur, novelty animation or icon-card grids.
 
-Install:
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/leonard-roepcke/website-style-library@1/dist/moss-night.css">
-<script src="https://cdn.jsdelivr.net/gh/leonard-roepcke/website-style-library@1/dist/moss-night.js"></script>
+Install (pin the exact version in production):
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/leonard-roepcke/website-style-library@2.0.0/dist/moss-night.css">
+<script src="https://cdn.jsdelivr.net/gh/leonard-roepcke/website-style-library@2.0.0/dist/moss-night.js"></script>
+Other bundles: dist/neutral.css · dist/core.css + a theme file (dist/themes/_template.css).
 
 ## Docs
-- [AGENTS.md](https://github.com/leonard-roepcke/website-style-library/blob/main/AGENTS.md): rules, page skeletons, design decisions, JS API — read first
+- [AGENTS.md](https://github.com/leonard-roepcke/website-style-library/blob/main/AGENTS.md): rules, Never list, page skeletons, design decisions, JS API — read first
 - [Component reference](https://github.com/leonard-roepcke/website-style-library/blob/main/docs/components.md): every component with markup
-- [Tokens](https://github.com/leonard-roepcke/website-style-library/blob/main/docs/tokens.md): colors, spacing, type, radius
-- [JavaScript](https://github.com/leonard-roepcke/website-style-library/blob/main/docs/javascript.md): MN.* API and mn:* events
-- [Project setup](https://github.com/leonard-roepcke/website-style-library/blob/main/docs/project-setup.md): HTML, React, Vue, Svelte, offline
+- [Tokens](https://github.com/leonard-roepcke/website-style-library/blob/main/docs/tokens.md): foundation vs theme tokens, font roles, motion, layers
+- [Theming](https://github.com/leonard-roepcke/website-style-library/blob/main/docs/theming.md): company themes
+- [JavaScript](https://github.com/leonard-roepcke/website-style-library/blob/main/docs/javascript.md): MN.* API, mn:* events, keyboard/ARIA
+- [Project setup](https://github.com/leonard-roepcke/website-style-library/blob/main/docs/project-setup.md): HTML, React, Vue, Svelte, self-hosted
+- [Versioning](https://github.com/leonard-roepcke/website-style-library/blob/main/docs/versioning.md): pinned vs floating tags
 
 ## Templates
-- [Life dashboard (app shell)](https://github.com/leonard-roepcke/website-style-library/blob/main/templates/dashboard.html)
+- [Dashboard (app shell)](https://github.com/leonard-roepcke/website-style-library/blob/main/templates/dashboard.html)
 - [Landing + pricing](https://github.com/leonard-roepcke/website-style-library/blob/main/templates/landing.html)
 - [Account, sign-up wizard, checkout](https://github.com/leonard-roepcke/website-style-library/blob/main/templates/account.html)
 - [Settings, billing, invoices](https://github.com/leonard-roepcke/website-style-library/blob/main/templates/settings.html)
 - [404](https://github.com/leonard-roepcke/website-style-library/blob/main/templates/404.html)
 
+## Tokens
+Color (theme): --mn-bg --mn-surface --mn-surface-2 --mn-ink --mn-muted --mn-line --mn-line-strong --mn-accent --mn-accent-hover --mn-on-accent --mn-success --mn-warning --mn-danger --mn-info --mn-on-status (+ -soft variants) --mn-highlight --mn-shadow-sm --mn-shadow --mn-backdrop --mn-hover --mn-focus
+Fonts: --mn-font-sans --mn-font-display --mn-font-mono
+Structure (foundation): --mn-1..9 --mn-fs-xs..4xl --mn-r-xs/-sm/--mn-r/-lg --mn-pill --mn-border(-strong) --mn-control-h(-sm/-lg) --mn-field-h --mn-fast/med/slow --mn-ease --mn-z-* --mn-container
+
 ## Component names (classes)
 Layout: mn-container mn-section mn-stack mn-row mn-grid mn-grid--2/3/4 mn-split mn-gap-1..8 mn-phone-only mn-tablet-up mn-laptop-up mn-below-laptop
-App: mn-app mn-app__side mn-app__main mn-app__top mn-app__content mn-sidenav mn-bottombar
-Website: mn-header mn-logo mn-drawer mn-footer mn-hero mn-section__head mn-feature mn-cta mn-media mn-center-page
+App: mn-app mn-app__side mn-app__main mn-app__top mn-app__content mn-sidenav mn-sidenav__label mn-bottombar
+Website: mn-skip mn-header mn-logo mn-drawer mn-footer mn-hero mn-eyebrow mn-section__head mn-facts mn-feature mn-cta mn-cta--accent mn-media mn-center-page
 Buttons: mn-btn (--secondary --ghost --danger --sm --lg --block) mn-icon-btn mn-btn-group data-mn-hold data-mn-morph
 Forms: mn-form mn-form__row mn-field mn-label mn-hint mn-error mn-input mn-select mn-textarea mn-check mn-radio mn-switch mn-choice mn-theme-toggle mn-segmented mn-range mn-otp mn-dropzone mn-search mn-option mn-setting data-mn-validate
 Surfaces: mn-card mn-stat mn-profile mn-avatar mn-empty mn-badge mn-alert data-mn-tooltip
@@ -31,4 +39,4 @@ Data: mn-list mn-chips mn-chip mn-table mn-table--stack mn-bars mn-hbars mn-prog
 Navigation: data-mn-tabs mn-breadcrumb mn-pagination data-mn-steps
 Overlays: data-mn-menu mn-menu__list mn-popover mn-modal mn-drawer MN.toast
 Business: mn-price data-mn-billing mn-option mn-summary
-Text: mn-mark mn-gradient-text mn-display mn-lead mn-kbd mn-code
+Text: mn-display mn-lead mn-nums mn-kbd mn-code (mn-mark, mn-gradient-text: campaign add-on only, opt-in)

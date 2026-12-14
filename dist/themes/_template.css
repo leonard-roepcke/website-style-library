@@ -1,0 +1,56 @@
+/* =========================================================
+   THEME TEMPLATE — copy to themes/<company>.css and fill in.
+   Load it AFTER core.css:
+     <link rel="stylesheet" href=".../dist/core.css">
+     <link rel="stylesheet" href="/css/acme-theme.css">
+
+   Rules
+   - Every color token below is required, in BOTH blocks.
+   - Check contrast: ink/muted on bg and surface ≥ 4.5:1,
+     on-accent on accent ≥ 4.5:1, line-strong on surface ≥ 3:1.
+   - Status colors must read as status (red / green / amber / blue family).
+   - Structural overrides (radii, fonts, tracking) are optional — set them
+     only if the brand demands it. Never override component classes here.
+   - Fonts: self-host them (@font-face above the layer). Don't @import Google Fonts.
+   ========================================================= */
+@layer mn.theme {
+  :root {
+    /* optional structure */
+    /* --mn-font-sans: "Brand Sans", system-ui, sans-serif; */
+    /* --mn-font-display: "Brand Display", var(--mn-font-sans); */
+    /* --mn-r: 8px; --mn-r-sm: 6px; --mn-r-xs: 4px; --mn-r-lg: 12px; */
+
+    --mn-bg: ;
+    --mn-surface: ;
+    --mn-surface-2: ;
+    --mn-ink: ;
+    --mn-muted: ;
+    --mn-line: ;
+    --mn-line-strong: ;
+    --mn-accent: ;
+    --mn-accent-hover: ;
+    --mn-on-accent: ;
+    --mn-danger: ;
+    --mn-success: ;
+    --mn-warning: ;
+    --mn-info: ;
+    --mn-on-status: ;
+    --mn-highlight: ;
+    --mn-shadow-sm: ;
+    --mn-shadow: ;
+    --mn-backdrop: ;
+    color-scheme: light;
+  }
+
+  /* Dark. If the brand has no dark mode, delete this block and set
+     data-theme="light" on <html> (and leave out the theme toggle). */
+  :root[data-theme="dark"] {
+    /* same tokens, dark values */
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      /* paste the dark block again here (the library's own themes get this from the build) */
+    }
+  }
+}

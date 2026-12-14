@@ -1,0 +1,57 @@
+/* =========================================================
+   RESET + BASE ELEMENTS
+   ========================================================= */
+@layer mn.reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; }
+  img, svg, video, canvas { max-width: 100%; }
+  img, video { height: auto; display: block; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+}
+
+@layer mn.base {
+  html { scroll-padding-top: calc(var(--mn-header-h) + var(--mn-4)); }
+  body {
+    background: var(--mn-bg);
+    color: var(--mn-ink);
+    font: var(--mn-weight-regular) var(--mn-fs-base)/var(--mn-leading) var(--mn-font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    transition: background-color var(--mn-slow), color var(--mn-slow);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--mn-font-display);
+    font-weight: var(--mn-heading-weight);
+    line-height: var(--mn-leading-tight);
+    letter-spacing: var(--mn-heading-tracking);
+    margin: 0 0 0.5em;
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--mn-fs-3xl); }
+  h2 { font-size: var(--mn-fs-2xl); }
+  h3 { font-size: var(--mn-fs-xl); }
+  h4 { font-size: var(--mn-fs-lg); }
+  h5, h6 { font-size: var(--mn-fs-base); }
+  p { margin: 0 0 1em; text-wrap: pretty; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--mn-accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  a:hover { color: var(--mn-accent-hover); }
+  hr { border: 0; border-top: var(--mn-border) solid var(--mn-line); margin: var(--mn-5) 0; }
+  small { font-size: var(--mn-fs-xs); }
+  strong, b { font-weight: var(--mn-weight-semibold); }
+  ::selection { background: color-mix(in srgb, var(--mn-accent) 30%, transparent); }
+
+  /* Plain, flat highlight. No animation. */
+  mark { background: var(--mn-highlight); color: inherit; padding: 0 0.12em; border-radius: 2px; }
+
+  /* Figures that get compared or that change must not jitter. */
+  table, time, output, kbd, input[type="number"] { font-variant-numeric: tabular-nums; }
+
+  /* One focus style everywhere. Never change the element's shape. */
+  :focus-visible { outline: var(--mn-focus-width) solid var(--mn-focus); outline-offset: var(--mn-focus-offset); }
+
+  code, kbd, samp, pre { font-family: var(--mn-font-mono); font-size: 0.9em; }
+  :not(pre) > code { background: var(--mn-surface-2); padding: 0.1em 0.4em; border-radius: var(--mn-r-xs); }
+}

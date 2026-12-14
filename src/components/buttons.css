@@ -1,0 +1,80 @@
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+@layer mn.components {
+  .mn-btn {
+    --mn-spin: var(--mn-on-accent);
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--mn-2);
+    min-height: var(--mn-control-h); padding: 0 calc(var(--mn-4) + var(--mn-1));
+    border-radius: var(--mn-r);
+    border: var(--mn-border-strong) solid var(--mn-accent);
+    background: var(--mn-accent); color: var(--mn-on-accent);
+    font: var(--mn-weight-semibold) var(--mn-fs-md)/1 var(--mn-font-sans);
+    text-decoration: none; white-space: nowrap; cursor: pointer; user-select: none;
+    transition: background-color var(--mn-fast), border-color var(--mn-fast), color var(--mn-fast), width var(--mn-med) var(--mn-ease), padding var(--mn-med) var(--mn-ease), border-radius var(--mn-med) var(--mn-ease);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mn-btn:hover { background: var(--mn-accent-hover); border-color: var(--mn-accent-hover); color: var(--mn-on-accent); }
+  .mn-btn:active { translate: 0 1px; }
+  .mn-btn:disabled, .mn-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; translate: none; }
+  .mn-btn--secondary { --mn-spin: var(--mn-ink); background: transparent; color: var(--mn-ink); border-color: var(--mn-line-strong); }
+  .mn-btn--secondary:hover { background: var(--mn-surface); color: var(--mn-ink); border-color: var(--mn-ink); }
+  .mn-btn--ghost { --mn-spin: var(--mn-ink); background: transparent; color: var(--mn-ink); border-color: transparent; }
+  .mn-btn--ghost:hover { background: var(--mn-hover); color: var(--mn-ink); border-color: transparent; }
+  .mn-btn--danger { --mn-spin: var(--mn-on-status); background: var(--mn-danger); border-color: var(--mn-danger); color: var(--mn-on-status); }
+  .mn-btn--danger:hover { background: color-mix(in srgb, var(--mn-danger) 85%, var(--mn-ink)); border-color: transparent; color: var(--mn-on-status); }
+  .mn-btn--secondary.mn-btn--danger { --mn-spin: var(--mn-danger); background: transparent; color: var(--mn-danger); border-color: color-mix(in srgb, var(--mn-danger) 55%, transparent); }
+  .mn-btn--secondary.mn-btn--danger:hover { background: var(--mn-danger-soft); border-color: var(--mn-danger); }
+  .mn-btn--sm { min-height: var(--mn-control-h-sm); padding: 0 14px; font-size: var(--mn-fs-sm); border-radius: var(--mn-r-sm); }
+  .mn-btn--lg { min-height: var(--mn-control-h-lg); padding: 0 28px; font-size: var(--mn-fs-base); }
+  .mn-btn--block { display: flex; width: 100%; }
+  .mn-btn .mn-icon { width: 18px; height: 18px; }
+
+  /* loading: aria-busy="true" (set by MN.busy) */
+  .mn-btn[aria-busy="true"] { color: transparent !important; cursor: progress; }
+  .mn-btn[aria-busy="true"] > * { visibility: hidden; }
+  .mn-btn[aria-busy="true"]::after {
+    content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px;
+    border: 2px solid var(--mn-spin); border-right-color: transparent; border-radius: 50%;
+    animation: mn-spin var(--mn-spin-speed) linear infinite;
+  }
+  @keyframes mn-spin { to { rotate: 360deg; } }
+
+  /* success: set by MN.success(button). The original content stays in the DOM (safe for React/Vue),
+     it is only hidden while the check shows. */
+  .mn-btn.is-success { padding: 0; background: var(--mn-success); border-color: var(--mn-success); color: transparent; border-radius: var(--mn-pill); }
+  .mn-btn.is-success > :not(.mn-btn__done) { visibility: hidden; }
+  .mn-btn__done { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mn-on-status); }
+  .mn-btn__done .mn-icon { width: 22px; height: 22px; stroke-width: 2.6; }
+
+  /* hold to confirm: data-mn-hold. The fill speed is the hold time — it is feedback,
+     so it keeps running for reduced-motion users. */
+  .mn-btn[data-mn-hold] { overflow: hidden; touch-action: none; isolation: isolate; }
+  .mn-btn[data-mn-hold]::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: color-mix(in srgb, currentColor 22%, transparent);
+    transform: scaleX(0); transform-origin: left; transition: transform var(--mn-fast) var(--mn-ease);
+  }
+  .mn-btn[data-mn-hold].is-holding::before { transform: scaleX(1); transition: transform var(--mn-hold) linear; }
+  /* data-mn-hold-done="Deleted": the confirmation text is layered over the original content */
+  .mn-btn.is-confirmed { color: transparent; }
+  .mn-btn.is-confirmed > :not(.mn-btn__done) { visibility: hidden; }
+
+  .mn-icon-btn {
+    display: inline-grid; place-items: center; width: var(--mn-control-h); height: var(--mn-control-h); flex: none;
+    border-radius: var(--mn-r-sm); border: 0; background: transparent; color: var(--mn-ink); cursor: pointer;
+    transition: background-color var(--mn-fast); position: relative; text-decoration: none;
+  }
+  .mn-icon-btn:hover { background: var(--mn-hover); color: var(--mn-ink); }
+  .mn-icon-btn--bordered { border: var(--mn-border) solid var(--mn-line); }
+  .mn-icon-btn .mn-icon { width: 20px; height: 20px; }
+  .mn-dot { position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--mn-danger); box-shadow: 0 0 0 2px var(--mn-bg); }
+
+  .mn-btn-group { display: inline-flex; }
+  .mn-btn-group > .mn-btn { border-radius: 0; }
+  .mn-btn-group > .mn-btn:first-child { border-start-start-radius: var(--mn-r); border-end-start-radius: var(--mn-r); }
+  .mn-btn-group > .mn-btn:last-child { border-start-end-radius: var(--mn-r); border-end-end-radius: var(--mn-r); }
+  .mn-btn-group > .mn-btn + .mn-btn { margin-inline-start: calc(var(--mn-border-strong) * -1); }
+  .mn-btn-group > .mn-btn:focus-visible { z-index: 1; }
+}
