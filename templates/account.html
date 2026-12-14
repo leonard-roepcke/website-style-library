@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grove — log in or sign up · Moss &amp; Night template</title>
+<link rel="stylesheet" href="../dist/moss-night.css">
+<script src="../dist/moss-night.js"></script>
+</head>
+<body>
+<!-- TEMPLATE: account flow — log in with email code, sign up wizard (account → profile → plan → payment),
+     checkout summary, success. Views switch with the URL hash: #login, #code, #signup, #welcome. Sample content. -->
+
+<div class="mn-container mn-row mn-row--between" style="min-height:64px">
+  <a class="mn-logo" href="landing.html"><span class="mn-logo__mark"><i data-mn-icon="leaf"></i></span>Grove</a>
+  <label class="mn-theme-toggle" title="Day / night"><input type="checkbox" data-mn-theme-toggle aria-label="Night mode"><span class="mn-theme-toggle__track"></span></label>
+</div>
+
+<main class="mn-container" style="padding-block:clamp(16px,5vw,56px) 64px">
+
+  <!-- LOG IN -->
+  <section data-view="login" class="mn-card" style="max-width:440px;margin-inline:auto">
+    <h1 style="font-size:var(--mn-fs-2xl)">Welcome back</h1>
+    <p class="mn-muted">We'll email you a 6-digit code. No password needed.</p>
+    <form class="mn-form" data-mn-validate="prevent" id="login-form" style="margin-top:var(--mn-5)">
+      <div class="mn-field"><label class="mn-label" for="li-email">Email</label><input class="mn-input" type="email" id="li-email" name="email" required autocomplete="email" placeholder="you@example.com" data-mn-error="Enter the email you signed up with."><p class="mn-error"></p></div>
+      <button class="mn-btn mn-btn--block mn-btn--lg" type="submit">Send code</button>
+    </form>
+    <hr>
+    <p class="mn-small mn-muted mn-center" style="margin:0">New here? <a href="#signup">Create an account</a></p>
+  </section>
+
+  <!-- CODE -->
+  <section data-view="code" class="mn-card mn-center" hidden style="max-width:440px;margin-inline:auto">
+    <div class="mn-empty__icon" style="margin:0 auto var(--mn-4)"><i data-mn-icon="mail"></i></div>
+    <h1 style="font-size:var(--mn-fs-2xl)">Check your email</h1>
+    <p class="mn-muted">Enter the code we sent to <strong id="sent-to">you@example.com</strong>.</p>
+    <div class="mn-otp" id="otp" style="justify-content:center;margin:var(--mn-5) 0">
+      <input><input><input><input><input><input>
+    </div>
+    <p class="mn-small mn-muted">Demo: <code>123456</code> works, anything else shakes.</p>
+    <div class="mn-row mn-row--center" style="margin-top:var(--mn-4)"><a class="mn-btn mn-btn--ghost" href="#login"><i data-mn-icon="arrow-left"></i>Use another email</a><button class="mn-btn mn-btn--secondary" id="resend">Resend code</button></div>
+  </section>
+
+  <!-- SIGN UP WIZARD -->
+  <section data-view="signup" hidden>
+    <div class="mn-split mn-split--top" style="--mn-split:1.5fr 1fr;max-width:1000px;margin-inline:auto" data-mn-billing-scope>
+      <form class="mn-card" data-mn-steps id="signup" novalidate>
+        <h1 style="font-size:var(--mn-fs-2xl)">Create your account</h1>
+        <div class="mn-steps__bar"></div>
+        <p class="mn-steps__label"></p>
+
+        <div data-mn-step="Account" class="mn-form">
+          <div class="mn-form__row">
+            <div class="mn-field"><label class="mn-label" for="su-first">First name</label><input class="mn-input" id="su-first" required autocomplete="given-name" data-mn-error="Please add your first name."><p class="mn-error"></p></div>
+            <div class="mn-field"><label class="mn-label" for="su-last">Last name</label><input class="mn-input" id="su-last" autocomplete="family-name"></div>
+          </div>
+          <div class="mn-field"><label class="mn-label" for="su-email">Email</label><input class="mn-input" type="email" id="su-email" required autocomplete="email" data-mn-error="Enter a valid email address."><p class="mn-error"></p></div>
+          <div class="mn-field"><label class="mn-label" for="su-pw">Password</label><input class="mn-input" type="password" id="su-pw" required minlength="8" autocomplete="new-password" data-mn-error="Use at least 8 characters."><p class="mn-hint">At least 8 characters.</p><p class="mn-error"></p></div>
+          <div class="mn-field"><label class="mn-choice mn-choice--top"><input class="mn-check" type="checkbox" required data-mn-error="Please accept to continue."><span class="mn-small">I agree to the <a href="#">terms</a> and <a href="#">privacy policy</a>.</span></label><p class="mn-error"></p></div>
+        </div>
+
+        <div data-mn-step="Profile" class="mn-form" hidden>
+          <div class="mn-field"><span class="mn-label">Profile picture <span class="mn-optional">(optional)</span></span>
+            <label class="mn-dropzone"><input type="file" accept="image/*"><i data-mn-icon="upload"></i><strong>Drop a photo here</strong><span class="mn-small">or click to browse · PNG or JPG</span></label>
+          </div>
+          <div class="mn-field"><label class="mn-label" for="su-uni">University</label><select class="mn-select" id="su-uni"><option>Universität Konstanz</option><option>HTWG Konstanz</option><option>Other</option></select></div>
+          <div class="mn-field"><span class="mn-label">What will you plan?</span>
+            <div class="mn-row mn-gap-4"><label class="mn-choice"><input class="mn-check" type="checkbox" checked>Uni</label><label class="mn-choice"><input class="mn-check" type="checkbox" checked>Training</label><label class="mn-choice"><input class="mn-check" type="checkbox">Work</label><label class="mn-choice"><input class="mn-check" type="checkbox">Friends</label></div>
+          </div>
+        </div>
+
+        <div data-mn-step="Plan" class="mn-form" hidden>
+          <div class="mn-segmented" data-mn-billing role="radiogroup" aria-label="Billing period" style="justify-self:start">
+            <label><input type="radio" name="period" value="monthly" checked><span>Monthly</span></label>
+            <label><input type="radio" name="period" value="yearly"><span>Yearly · 2 months free</span></label>
+          </div>
+          <div class="mn-options" id="plans">
+            <label class="mn-option"><input class="mn-radio" type="radio" name="plan" value="Free" data-price="0" data-yprice="0"><span class="mn-option__main"><span class="mn-option__title">Free</span><span class="mn-option__desc">One device, 7 days of stats</span></span><span class="mn-option__end">€0</span></label>
+            <label class="mn-option"><input class="mn-radio" type="radio" name="plan" value="Plus" data-price="4" data-yprice="40" checked><span class="mn-option__main"><span class="mn-option__title">Plus <span class="mn-badge mn-badge--soft">Most chosen</span></span><span class="mn-option__desc">Sync everywhere, all stats, weekly review</span></span><span class="mn-option__end" data-mn-monthly="€4 / mo" data-mn-yearly="€40 / yr">€4 / mo</span></label>
+            <label class="mn-option"><input class="mn-radio" type="radio" name="plan" value="Team" data-price="9" data-yprice="90"><span class="mn-option__main"><span class="mn-option__title">Team</span><span class="mn-option__desc">Shared calendars for up to 10 people</span></span><span class="mn-option__end" data-mn-monthly="€9 / mo" data-mn-yearly="€90 / yr">€9 / mo</span></label>
+          </div>
+        </div>
+
+        <div data-mn-step="Payment" class="mn-form" hidden>
+          <div class="mn-alert" id="free-note" hidden><i data-mn-icon="info"></i><div><strong>No payment needed</strong>You picked Free — just finish to create your account.</div></div>
+          <div class="mn-stack" id="pay-fields">
+            <div class="mn-field"><label class="mn-label" for="cc-name">Name on card</label><input class="mn-input" id="cc-name" autocomplete="cc-name" required data-mn-error="Enter the name on your card."><p class="mn-error"></p></div>
+            <div class="mn-field"><label class="mn-label" for="cc-num">Card number</label><input class="mn-input mn-nums" id="cc-num" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" required pattern="[0-9 ]{15,23}" data-mn-error="Card numbers have 16 digits."><p class="mn-error"></p></div>
+            <div class="mn-form__row">
+              <div class="mn-field"><label class="mn-label" for="cc-exp">Expiry</label><input class="mn-input mn-nums" id="cc-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" required pattern="[0-9]{2} ?/ ?[0-9]{2}" data-mn-error="Use MM / YY."><p class="mn-error"></p></div>
+              <div class="mn-field"><label class="mn-label" for="cc-cvc">CVC</label><input class="mn-input mn-nums" id="cc-cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" required pattern="[0-9]{3,4}" data-mn-error="3 or 4 digits on the back."><p class="mn-error"></p></div>
+            </div>
+            <div class="mn-field"><label class="mn-label" for="cc-country">Country</label><select class="mn-select" id="cc-country" autocomplete="country-name"><option>Germany</option><option>Austria</option><option>Switzerland</option><option>Norway</option><option>Sweden</option></select></div>
+            <p class="mn-hint" style="display:flex;gap:6px;align-items:center"><i data-mn-icon="lock"></i>Demo form — nothing is charged or sent.</p>
+          </div>
+        </div>
+
+        <div class="mn-steps__nav">
+          <button class="mn-btn mn-btn--ghost" data-mn-prev type="button"><i data-mn-icon="arrow-left"></i>Back</button>
+          <button class="mn-btn" data-mn-next data-mn-finish-text="Create account" type="button" id="next">Continue</button>
+        </div>
+        <hr>
+        <p class="mn-small mn-muted mn-center" style="margin:0">Already have an account? <a href="#login">Log in</a></p>
+      </form>
+
+      <aside class="mn-card mn-card--muted" aria-label="Order summary">
+        <h2 style="font-size:var(--mn-fs-lg)">Summary</h2>
+        <div class="mn-summary">
+          <div class="mn-summary__row"><span>Plan</span><span id="s-plan">Plus · monthly</span></div>
+          <div class="mn-summary__row"><span>Subtotal</span><span id="s-sub">€4.00</span></div>
+          <div class="mn-summary__row"><span>VAT (19%, included)</span><span id="s-vat">€0.64</span></div>
+          <div class="mn-summary__row mn-summary__row--total"><span>Due today</span><span id="s-total">€4.00</span></div>
+        </div>
+        <div class="mn-input-group" style="margin-top:var(--mn-5)"><input class="mn-input" placeholder="Promo code" aria-label="Promo code" id="promo"><button class="mn-btn mn-btn--secondary" type="button" id="apply">Apply</button></div>
+        <p class="mn-hint" style="margin-top:var(--mn-3)">Cancel any time in Settings → Billing.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- WELCOME -->
+  <section data-view="welcome" hidden style="max-width:520px;margin-inline:auto">
+    <div class="mn-card mn-center mn-stack mn-gap-3" style="align-items:center">
+      <div class="mn-empty__icon"><i data-mn-icon="check"></i></div>
+      <h1 style="font-size:var(--mn-fs-2xl);margin:0">You're in, <span id="w-name">friend</span>.</h1>
+      <p class="mn-muted">Your <strong id="w-plan">Plus</strong> plan is active. We sent a receipt to your email.</p>
+      <div class="mn-row mn-row--center"><a class="mn-btn" href="dashboard.html">Open my dashboard<i data-mn-icon="arrow-right"></i></a><a class="mn-btn mn-btn--secondary" href="settings.html">Settings</a></div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* Template wiring only. */
+const views = document.querySelectorAll("[data-view]");
+const show = name => { views.forEach(v => v.hidden = v.dataset.view !== name); const f = document.querySelector(`[data-view="${name}"] input, [data-view="${name}"] h1`); if (f && f.tagName === "INPUT") f.focus({ preventScroll: true }); };
+const route = () => show((location.hash || "#login").slice(1).replace(/[^a-z]/g, "") || "login");
+addEventListener("hashchange", route); route();
+
+/* log in → code */
+document.getElementById("login-form").addEventListener("mn:valid", e => {
+  const btn = e.target.querySelector("button[type=submit]");
+  MN.busy(btn);
+  setTimeout(() => { MN.busy(btn, false); document.getElementById("sent-to").textContent = e.target.email.value; location.hash = "code"; }, 900);
+});
+document.getElementById("otp").addEventListener("mn:complete", e => {
+  if (e.detail.code === "123456") { MN.toast("Logged in", { type: "success" }); setTimeout(() => location.href = "dashboard.html", 900); }
+  else { MN.otpError("#otp"); MN.toast("That code didn't work — try again", { type: "danger" }); }
+});
+document.getElementById("resend").addEventListener("click", () => MN.toast("New code sent"));
+
+/* sign up summary */
+const signup = document.getElementById("signup");
+let discount = 0;
+const summary = () => {
+  const plan = signup.querySelector("input[name=plan]:checked"), yearly = signup.querySelector("input[name=period]:checked").value === "yearly";
+  const price = Math.max(0, +(yearly ? plan.dataset.yprice : plan.dataset.price) * (1 - discount));
+  const fmt = n => "€" + n.toFixed(2);
+  document.getElementById("s-plan").textContent = plan.value + (price || plan.value !== "Free" ? " · " + (yearly ? "yearly" : "monthly") : "");
+  document.getElementById("s-sub").textContent = fmt(price);
+  document.getElementById("s-vat").textContent = fmt(price - price / 1.19);
+  document.getElementById("s-total").textContent = fmt(price);
+  const free = plan.value === "Free";
+  document.getElementById("free-note").hidden = !free;
+  document.getElementById("pay-fields").hidden = free;
+  document.getElementById("w-plan").textContent = plan.value;
+};
+signup.addEventListener("change", summary); summary();
+document.getElementById("apply").addEventListener("click", () => {
+  const v = document.getElementById("promo").value.trim().toUpperCase();
+  if (v === "STUDENT") { discount = 0.5; summary(); MN.toast("50% student discount applied", { type: "success" }); }
+  else MN.toast(v ? "That code isn't valid" : "Enter a code first — try STUDENT", { type: v ? "danger" : "default" });
+});
+document.getElementById("cc-num").addEventListener("input", e => { const d = e.target.value.replace(/\D/g, "").slice(0, 16); e.target.value = d.replace(/(.{4})/g, "$1 ").trim(); });
+document.getElementById("cc-exp").addEventListener("input", e => { const d = e.target.value.replace(/\D/g, "").slice(0, 4); e.target.value = d.length > 2 ? d.slice(0, 2) + " / " + d.slice(2) : d; });
+signup.addEventListener("mn:finish", () => {
+  const btn = document.getElementById("next");
+  MN.busy(btn);
+  setTimeout(() => {
+    MN.success(btn, { reset: false });
+    document.getElementById("w-name").textContent = document.getElementById("su-first").value || "friend";
+    setTimeout(() => { location.hash = "welcome"; }, 900);
+  }, 1000);
+});
+</script>
+</body>
+</html>

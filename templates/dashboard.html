@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grove — life dashboard · Moss &amp; Night template</title>
+<link rel="stylesheet" href="../dist/moss-night.css">
+<script src="../dist/moss-night.js"></script>
+</head>
+<body>
+<!-- TEMPLATE: app with side nav (laptop), icon rail (tablet), bottom bar (phone).
+     Built only from library components + layout helpers. Sample data. -->
+<div class="mn-app">
+
+  <aside class="mn-app__side">
+    <a class="mn-logo" href="dashboard.html"><span class="mn-logo__mark"><i data-mn-icon="leaf"></i></span><span class="mn-logo__text">Grove</span></a>
+    <nav class="mn-sidenav" aria-label="Main">
+      <a href="dashboard.html" aria-current="page" data-mn-tooltip="Today"><i data-mn-icon="home"></i><span class="mn-sidenav__label">Today</span></a>
+      <a href="#" data-mn-tooltip="Calendar"><i data-mn-icon="calendar"></i><span class="mn-sidenav__label">Calendar</span></a>
+      <a href="#tasks" data-mn-tooltip="Tasks"><i data-mn-icon="check-circle"></i><span class="mn-sidenav__label">Tasks</span></a>
+      <a href="#focus" data-mn-tooltip="Stats"><i data-mn-icon="chart"></i><span class="mn-sidenav__label">Stats</span></a>
+      <p class="mn-sidenav__title">Spaces</p>
+      <a href="#" data-mn-tooltip="Uni"><i data-mn-icon="book"></i><span class="mn-sidenav__label">Uni</span></a>
+      <a href="#" data-mn-tooltip="Training"><i data-mn-icon="dumbbell"></i><span class="mn-sidenav__label">Training</span></a>
+      <a href="#" data-mn-tooltip="Projects"><i data-mn-icon="code"></i><span class="mn-sidenav__label">Projects</span></a>
+    </nav>
+    <div class="mn-app__side-foot">
+      <nav class="mn-sidenav" aria-label="Account">
+        <a href="settings.html" data-mn-tooltip="Settings"><i data-mn-icon="settings"></i><span class="mn-sidenav__label">Settings</span></a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="mn-app__main">
+    <header class="mn-app__top">
+      <a class="mn-logo mn-phone-only" href="dashboard.html" aria-label="Grove home"><span class="mn-logo__mark"><i data-mn-icon="leaf"></i></span></a>
+      <h1>Today</h1>
+      <span class="mn-spacer"></span>
+      <div class="mn-search mn-laptop-up" style="max-width:280px">
+        <i data-mn-icon="search"></i>
+        <input class="mn-input" type="search" placeholder="Search tasks and notes" aria-label="Search" data-mn-shortcut="k">
+        <kbd class="mn-kbd"></kbd>
+      </div>
+      <label class="mn-theme-toggle" title="Day / night"><input type="checkbox" data-mn-theme-toggle aria-label="Night mode"><span class="mn-theme-toggle__track"></span></label>
+      <div class="mn-menu mn-menu--end" data-mn-menu>
+        <button class="mn-icon-btn" aria-label="Notifications"><i data-mn-icon="bell"></i><span class="mn-dot"></span></button>
+        <div class="mn-menu__list" role="menu">
+          <p class="mn-menu__head">Notifications</p>
+          <button class="mn-menu__item" role="menuitem"><i data-mn-icon="clock"></i>DML sheet due in 2 days</button>
+          <button class="mn-menu__item" role="menuitem"><i data-mn-icon="users"></i>Jonas invited you to “Run club”</button>
+          <div class="mn-menu__sep"></div>
+          <button class="mn-menu__item" role="menuitem"><i data-mn-icon="check"></i>Mark all as read</button>
+        </div>
+      </div>
+      <div class="mn-menu mn-menu--end" data-mn-menu>
+        <button class="mn-icon-btn" aria-label="Account menu"><span class="mn-avatar mn-avatar--sm">L</span></button>
+        <div class="mn-menu__list" role="menu">
+          <p class="mn-menu__head">Signed in as leo@example.com</p>
+          <a class="mn-menu__item" role="menuitem" href="settings.html"><i data-mn-icon="user"></i>Profile</a>
+          <a class="mn-menu__item" role="menuitem" href="settings.html"><i data-mn-icon="settings"></i>Settings</a>
+          <div class="mn-menu__sep"></div>
+          <a class="mn-menu__item mn-menu__item--danger" role="menuitem" href="account.html"><i data-mn-icon="logout"></i>Log out</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="mn-app__content mn-stack mn-gap-6">
+      <section class="mn-stack mn-gap-3">
+        <p class="mn-muted" id="today" style="margin:0">Today</p>
+        <h2 style="font-size:var(--mn-fs-3xl);max-width:22ch;margin:0">Good morning, Leo. <mark class="mn-mark">Three things</mark> matter today.</h2>
+        <div class="mn-row" style="margin-top:var(--mn-2)">
+          <button class="mn-btn" data-mn-open="#new-task"><i data-mn-icon="plus"></i>New task</button>
+          <button class="mn-btn mn-btn--secondary" id="refresh"><i data-mn-icon="refresh"></i>Refresh</button>
+        </div>
+      </section>
+
+      <section class="mn-grid mn-grid--4" id="stats" aria-label="Today in numbers">
+        <div class="mn-card mn-stat"><span class="mn-stat__label">Focus today</span><span class="mn-stat__value">2 h 15</span><span class="mn-stat__delta mn-stat__delta--up">+20 min vs. last Mon</span><div data-mn-spark="40,55,48,70,62,80,95"></div></div>
+        <div class="mn-card mn-stat"><span class="mn-stat__label">Tasks done</span><span class="mn-stat__value">5 / 8</span><span class="mn-stat__delta">3 left today</span><div data-mn-spark="2,4,3,5,6,4,5"></div></div>
+        <div class="mn-card mn-stat"><span class="mn-stat__label">Streak</span><span class="mn-stat__value">12 days</span><span class="mn-stat__delta mn-stat__delta--up">Best: 19 days</span><div data-mn-spark="1,2,3,4,5,6,7,8,9,10,11,12"></div></div>
+        <div class="mn-card mn-stat"><span class="mn-stat__label">Sleep</span><span class="mn-stat__value">7 h 05</span><span class="mn-stat__delta mn-stat__delta--down">−35 min vs. avg</span><div data-mn-spark="8,7.5,7.8,7.2,7.6,7.4,7.1"></div></div>
+      </section>
+
+      <div class="mn-split mn-split--top" style="--mn-split:1.55fr 1fr">
+        <section class="mn-card" id="tasks">
+          <div class="mn-card__head"><h3>Tasks</h3><button class="mn-btn mn-btn--ghost mn-btn--sm" data-mn-open="#new-task"><i data-mn-icon="plus"></i>Add</button></div>
+          <div class="mn-chips" style="margin-bottom:var(--mn-4)" aria-label="Active filters">
+            <span class="mn-chip mn-chip--accent">Uni<button class="mn-chip__remove" aria-label="Remove filter Uni">×</button></span>
+            <span class="mn-chip">Training<button class="mn-chip__remove" aria-label="Remove filter Training">×</button></span>
+            <span class="mn-chip">Friends<button class="mn-chip__remove" aria-label="Remove filter Friends">×</button></span>
+          </div>
+          <div class="mn-tabs" data-mn-tabs>
+            <div class="mn-tabs__list" role="tablist">
+              <button role="tab" aria-selected="true" aria-controls="t-today">Today</button>
+              <button role="tab" aria-controls="t-week">This week</button>
+              <button role="tab" aria-controls="t-done">Done</button>
+            </div>
+            <div id="t-today">
+              <ul class="mn-list" id="task-list">
+                <li><input class="mn-check" type="checkbox" aria-label="Done: Finish PK1 sheet 7"><div class="mn-list__main"><div class="mn-list__title">Finish PK1 sheet 7</div><div class="mn-list__meta">Uni · due 14:00</div></div><span class="mn-badge mn-badge--soft mn-tablet-up">Uni</span><div class="mn-menu mn-menu--end" data-mn-menu><button class="mn-icon-btn" aria-label="Options for Finish PK1 sheet 7"><i data-mn-icon="more"></i></button><div class="mn-menu__list" role="menu"><button class="mn-menu__item" role="menuitem"><i data-mn-icon="edit"></i>Edit</button><button class="mn-menu__item" role="menuitem"><i data-mn-icon="calendar"></i>Move to tomorrow</button><div class="mn-menu__sep"></div><button class="mn-menu__item mn-menu__item--danger" role="menuitem" data-del><i data-mn-icon="trash"></i>Delete</button></div></div></li>
+                <li><input class="mn-check" type="checkbox" aria-label="Done: Calisthenics, pull day"><div class="mn-list__main"><div class="mn-list__title">Calisthenics — pull day</div><div class="mn-list__meta">Training · 17:30</div></div><span class="mn-badge mn-tablet-up">Training</span><div class="mn-menu mn-menu--end" data-mn-menu><button class="mn-icon-btn" aria-label="Options for Calisthenics"><i data-mn-icon="more"></i></button><div class="mn-menu__list" role="menu"><button class="mn-menu__item" role="menuitem"><i data-mn-icon="edit"></i>Edit</button><button class="mn-menu__item" role="menuitem"><i data-mn-icon="calendar"></i>Move to tomorrow</button><div class="mn-menu__sep"></div><button class="mn-menu__item mn-menu__item--danger" role="menuitem" data-del><i data-mn-icon="trash"></i>Delete</button></div></div></li>
+                <li><input class="mn-check" type="checkbox" aria-label="Done: Call family"><div class="mn-list__main"><div class="mn-list__title">Call family</div><div class="mn-list__meta">Personal · evening</div></div><span class="mn-badge mn-tablet-up">Personal</span><div class="mn-menu mn-menu--end" data-mn-menu><button class="mn-icon-btn" aria-label="Options for Call family"><i data-mn-icon="more"></i></button><div class="mn-menu__list" role="menu"><button class="mn-menu__item" role="menuitem"><i data-mn-icon="edit"></i>Edit</button><button class="mn-menu__item" role="menuitem"><i data-mn-icon="calendar"></i>Move to tomorrow</button><div class="mn-menu__sep"></div><button class="mn-menu__item mn-menu__item--danger" role="menuitem" data-del><i data-mn-icon="trash"></i>Delete</button></div></div></li>
+                <li><input class="mn-check" type="checkbox" checked aria-label="Done: Morning sprint"><div class="mn-list__main"><div class="mn-list__title">Morning sprint — DML reading</div><div class="mn-list__meta">Uni · 08:00</div></div><span class="mn-badge mn-badge--soft mn-tablet-up">Uni</span><div class="mn-menu mn-menu--end" data-mn-menu><button class="mn-icon-btn" aria-label="Options for Morning sprint"><i data-mn-icon="more"></i></button><div class="mn-menu__list" role="menu"><button class="mn-menu__item" role="menuitem"><i data-mn-icon="edit"></i>Edit</button><div class="mn-menu__sep"></div><button class="mn-menu__item mn-menu__item--danger" role="menuitem" data-del><i data-mn-icon="trash"></i>Delete</button></div></div></li>
+              </ul>
+              <div class="mn-card__foot" style="justify-content:space-between;align-items:center">
+                <span class="mn-small mn-muted" id="left">3 open</span>
+                <button class="mn-btn mn-btn--secondary mn-btn--danger mn-btn--sm" data-mn-hold id="clear-done">Hold to clear done</button>
+              </div>
+            </div>
+            <div id="t-week" hidden>
+              <ul class="mn-list">
+                <li><div class="mn-list__main"><div class="mn-list__title">DML sheet 6</div><div class="mn-list__meta">Uni</div></div><span class="mn-list__end">Thu</span></li>
+                <li><div class="mn-list__main"><div class="mn-list__title">KDI reading, chapter 4</div><div class="mn-list__meta">Uni</div></div><span class="mn-list__end">Fri</span></li>
+                <li><div class="mn-list__main"><div class="mn-list__title">Run with uni group</div><div class="mn-list__meta">Training</div></div><span class="mn-list__end">Wed, Fri</span></li>
+                <li><div class="mn-list__main"><div class="mn-list__title">Weekly review</div><div class="mn-list__meta">Personal</div></div><span class="mn-list__end">Sat</span></li>
+              </ul>
+            </div>
+            <div id="t-done" hidden>
+              <div class="mn-empty">
+                <div class="mn-empty__icon"><i data-mn-icon="inbox"></i></div>
+                <p class="mn-empty__title">Nothing archived yet</p>
+                <p>Clear finished tasks from Today and they show up here.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="mn-stack mn-gap-4">
+          <section class="mn-card">
+            <div class="mn-card__head"><h3>Schedule</h3><a class="mn-small" href="#">Open calendar</a></div>
+            <ul class="mn-list">
+              <li><span class="mn-avatar mn-avatar--soft mn-avatar--sm"><i data-mn-icon="book"></i></span><div class="mn-list__main"><div class="mn-list__title">PK1 lecture</div><div class="mn-list__meta">A 701</div></div><span class="mn-list__end mn-nums">10:00</span></li>
+              <li><span class="mn-avatar mn-avatar--soft mn-avatar--sm"><i data-mn-icon="coffee"></i></span><div class="mn-list__main"><div class="mn-list__title">Lunch with Mia</div><div class="mn-list__meta">Mensa</div></div><span class="mn-list__end mn-nums">12:30</span></li>
+              <li><span class="mn-avatar mn-avatar--soft mn-avatar--sm"><i data-mn-icon="dumbbell"></i></span><div class="mn-list__main"><div class="mn-list__title">Training</div><div class="mn-list__meta">Uni gym</div></div><span class="mn-list__end mn-nums">17:30</span></li>
+            </ul>
+          </section>
+          <section class="mn-card" id="focus">
+            <div class="mn-card__head"><h3>Focus this week</h3><span class="mn-badge mn-badge--success">+12%</span></div>
+            <div class="mn-bars" style="--mn-h:150px" role="img" aria-label="Focus hours: Mon 2.3, Tue 3.1, Wed 1.8, Thu 2.9, Fri 3.4, Sat 1.2, Sun 0.5">
+              <div class="mn-bars__bar is-current" style="--mn-v:62%" data-label="Mon" data-value="2.3"></div>
+              <div class="mn-bars__bar" style="--mn-v:84%" data-label="Tue" data-value="3.1"></div>
+              <div class="mn-bars__bar" style="--mn-v:49%" data-label="Wed" data-value="1.8"></div>
+              <div class="mn-bars__bar" style="--mn-v:78%" data-label="Thu" data-value="2.9"></div>
+              <div class="mn-bars__bar" style="--mn-v:92%" data-label="Fri" data-value="3.4"></div>
+              <div class="mn-bars__bar" style="--mn-v:32%" data-label="Sat" data-value="1.2"></div>
+              <div class="mn-bars__bar" style="--mn-v:14%" data-label="Sun" data-value="0.5"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="mn-split mn-split--top" style="--mn-split:1fr 1.55fr">
+        <section class="mn-card">
+          <div class="mn-card__head"><h3>Goals</h3></div>
+          <div class="mn-hbars">
+            <div class="mn-hbars__row"><span>Books</span><div class="mn-hbars__track"><span style="--mn-v:58%"></span></div><span class="mn-hbars__value">7/12</span></div>
+            <div class="mn-hbars__row"><span>Running</span><div class="mn-hbars__track"><span style="--mn-v:71%"></span></div><span class="mn-hbars__value">214 km</span></div>
+            <div class="mn-hbars__row"><span>Sheets</span><div class="mn-hbars__track"><span style="--mn-v:85%"></span></div><span class="mn-hbars__value">23/27</span></div>
+          </div>
+        </section>
+        <section class="mn-card">
+          <div class="mn-card__head"><h3>Exercise sheets</h3><a class="mn-small" href="#">All sheets</a></div>
+          <div class="mn-table-wrap">
+            <table class="mn-table mn-table--stack">
+              <thead><tr><th>Course</th><th>Sheet</th><th>Due</th><th class="mn-num">Points</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>PK1</td><td>Sheet 7</td><td>Today</td><td class="mn-num">—</td><td><span class="mn-badge mn-badge--warning mn-badge--dot">Open</span></td></tr>
+                <tr><td>DML</td><td>Sheet 6</td><td>Thu</td><td class="mn-num">—</td><td><span class="mn-badge mn-badge--dot">Not started</span></td></tr>
+                <tr><td>KDI</td><td>Sheet 5</td><td>Last Fri</td><td class="mn-num">18 / 20</td><td><span class="mn-badge mn-badge--success mn-badge--dot">Graded</span></td></tr>
+                <tr><td>RSN</td><td>Sheet 4</td><td>Last Wed</td><td class="mn-num">15 / 20</td><td><span class="mn-badge mn-badge--success mn-badge--dot">Graded</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <p class="mn-xs mn-muted">Sample data.</p>
+    </main>
+  </div>
+
+  <nav class="mn-bottombar" aria-label="Main">
+    <a href="dashboard.html" aria-current="page"><i data-mn-icon="home"></i>Today</a>
+    <a href="#"><i data-mn-icon="calendar"></i>Calendar</a>
+    <a href="#tasks"><i data-mn-icon="check-circle"></i>Tasks</a>
+    <a href="#focus"><i data-mn-icon="chart"></i>Stats</a>
+    <a href="settings.html"><i data-mn-icon="user"></i>Me</a>
+  </nav>
+</div>
+
+<dialog class="mn-modal" id="new-task" aria-labelledby="nt-title">
+  <form class="mn-modal__box mn-form" data-mn-validate="prevent" id="task-form">
+    <div class="mn-modal__head"><h2 id="nt-title">New task</h2><button type="button" class="mn-icon-btn" data-mn-close aria-label="Close"><i data-mn-icon="x"></i></button></div>
+    <div class="mn-field"><label class="mn-label" for="nt-name">Title</label><input class="mn-input" id="nt-name" name="title" required data-mn-error="Give the task a title." placeholder="e.g. Finish RSN sheet"><p class="mn-error"></p></div>
+    <div class="mn-form__row">
+      <div class="mn-field"><label class="mn-label" for="nt-space">Space</label><select class="mn-select" id="nt-space" name="space"><option>Uni</option><option>Training</option><option>Projects</option><option>Personal</option></select></div>
+      <div class="mn-field"><label class="mn-label" for="nt-time">Time <span class="mn-optional">(optional)</span></label><input class="mn-input" type="time" id="nt-time" name="time"></div>
+    </div>
+    <div class="mn-field"><label class="mn-label" for="nt-notes">Notes <span class="mn-optional">(optional)</span></label><textarea class="mn-textarea" id="nt-notes" name="notes" placeholder="Anything to remember?"></textarea></div>
+    <div class="mn-modal__foot"><button type="button" class="mn-btn mn-btn--secondary" data-mn-close>Cancel</button><button class="mn-btn" type="submit">Add task</button></div>
+  </form>
+</dialog>
+
+<script>
+/* Template wiring only — every visual comes from the library. */
+document.getElementById("today").textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+const list = document.getElementById("task-list");
+const updateLeft = () => { document.getElementById("left").textContent = list.querySelectorAll(".mn-check:not(:checked)").length + " open"; };
+list.addEventListener("change", e => {
+  if (!e.target.matches(".mn-check")) return;
+  updateLeft();
+  if (e.target.checked) {
+    const box = e.target;
+    MN.toast("Nice — task done", { type: "success", action: "Undo", onAction: () => { box.checked = false; updateLeft(); } });
+  }
+});
+list.addEventListener("click", e => {
+  const del = e.target.closest("[data-del]");
+  if (del) { const li = del.closest("li"); li.remove(); updateLeft(); MN.toast("Task deleted"); return; }
+  if (e.target.closest(".mn-menu__item")) MN.toast("Done");
+});
+document.getElementById("clear-done").addEventListener("mn:confirm", () => {
+  const done = list.querySelectorAll("li:has(.mn-check:checked)");
+  done.forEach(li => li.remove());
+  MN.toast(done.length ? `Cleared ${done.length} finished task${done.length > 1 ? "s" : ""}` : "Nothing to clear");
+});
+document.getElementById("task-form").addEventListener("mn:valid", e => {
+  const f = e.target, title = f.title.value.trim(), space = f.space.value, time = f.time.value;
+  const li = document.createElement("li");
+  li.innerHTML = `<input class="mn-check" type="checkbox"><div class="mn-list__main"><div class="mn-list__title"></div><div class="mn-list__meta"></div></div><span class="mn-badge mn-tablet-up"></span>`;
+  li.querySelector(".mn-check").setAttribute("aria-label", "Done: " + title);
+  li.querySelector(".mn-list__title").textContent = title;
+  li.querySelector(".mn-list__meta").textContent = space + (time ? " · " + time : "");
+  li.querySelector(".mn-badge").textContent = space;
+  list.prepend(li); updateLeft(); f.reset(); MN.close("#new-task");
+  MN.toast("Task added", { type: "success" });
+});
+document.querySelectorAll(".mn-chips").forEach(c => c.addEventListener("mn:remove", e => MN.toast("Filter “" + e.detail.value.replace("×", "").trim() + "” removed")));
+const stats = document.getElementById("stats");
+document.getElementById("refresh").addEventListener("click", function () {
+  const btn = this, html = stats.innerHTML;
+  MN.busy(btn);
+  stats.innerHTML = Array.from({ length: 4 }, () => '<div class="mn-card mn-stack mn-gap-2"><span class="mn-skeleton mn-skeleton--text mn-skeleton--short"></span><span class="mn-skeleton mn-skeleton--title"></span><span class="mn-skeleton mn-skeleton--text"></span><span class="mn-skeleton" style="height:40px"></span></div>').join("");
+  setTimeout(() => { stats.innerHTML = html; MN.busy(btn, false); MN.toast("Up to date"); }, 1300);
+});
+</script>
+</body>
+</html>

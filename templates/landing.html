@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grove — calm planning for busy weeks · Moss &amp; Night template</title>
+<link rel="stylesheet" href="../dist/moss-night.css">
+<script src="../dist/moss-night.js"></script>
+</head>
+<body>
+<!-- TEMPLATE: marketing website — header, hero, features, how it works, pricing with billing toggle,
+     comparison table, FAQ, call to action, footer. Sample content. -->
+
+<header class="mn-header">
+  <div class="mn-container mn-header__inner">
+    <a class="mn-logo" href="landing.html"><span class="mn-logo__mark"><i data-mn-icon="leaf"></i></span>Grove</a>
+    <nav class="mn-header__nav" aria-label="Main">
+      <a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="mn-header__actions">
+      <label class="mn-theme-toggle" title="Day / night"><input type="checkbox" data-mn-theme-toggle aria-label="Night mode"><span class="mn-theme-toggle__track"></span></label>
+      <a class="mn-btn mn-btn--secondary mn-laptop-up" href="account.html">Log in</a>
+      <a class="mn-btn mn-tablet-up" href="account.html#signup">Start free</a>
+      <button class="mn-icon-btn mn-header__menu" data-mn-open="#menu" aria-label="Open menu"><i data-mn-icon="menu"></i></button>
+    </div>
+  </div>
+</header>
+
+<dialog class="mn-drawer" id="menu" aria-label="Menu">
+  <div class="mn-drawer__box">
+    <div class="mn-drawer__head"><span class="mn-logo"><span class="mn-logo__mark"><i data-mn-icon="leaf"></i></span>Grove</span><button class="mn-icon-btn" data-mn-close aria-label="Close menu"><i data-mn-icon="x"></i></button></div>
+    <nav class="mn-drawer__nav"><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <div class="mn-stack mn-gap-2" style="margin-top:auto"><a class="mn-btn mn-btn--block" href="account.html#signup">Start free</a><a class="mn-btn mn-btn--secondary mn-btn--block" href="account.html">Log in</a></div>
+  </div>
+</dialog>
+
+<main>
+  <section class="mn-container mn-hero">
+    <div class="mn-split" style="--mn-split:1.1fr .9fr">
+      <div>
+        <nav class="mn-breadcrumb" aria-label="Breadcrumb" style="margin-bottom:var(--mn-4)"><ol><li><a href="#">Products</a></li><li><span aria-current="page">Grove</span></li></ol></nav>
+        <h1 class="mn-hero__title">Plan your week. <mark class="mn-mark">Then live it.</mark></h1>
+        <p class="mn-hero__lead">Grove keeps uni, training and the people you care about in one calm place — on your phone, tablet and laptop, by day and by night.</p>
+        <div class="mn-row">
+          <a class="mn-btn mn-btn--lg" href="account.html#signup">Start free<i data-mn-icon="arrow-right"></i></a>
+          <a class="mn-btn mn-btn--secondary mn-btn--lg" href="dashboard.html">See the demo</a>
+        </div>
+        <p class="mn-small mn-muted" style="margin-top:var(--mn-4)">Free forever for personal use · no card needed</p>
+      </div>
+      <div class="mn-media" style="padding:clamp(14px,2.5vw,24px);background:var(--mn-bg)" aria-hidden="true">
+        <div class="mn-stack mn-gap-3">
+          <div class="mn-row mn-row--between"><span class="mn-muted mn-small">Monday</span><span class="mn-badge mn-badge--soft">3 left</span></div>
+          <p style="font-size:var(--mn-fs-xl);font-weight:600;margin:0;line-height:1.2">Good morning. <span class="mn-gradient-text">Three things</span> matter today.</p>
+          <div class="mn-grid mn-grid--2 mn-gap-3">
+            <div class="mn-card mn-stat"><span class="mn-stat__label">Focus</span><span class="mn-stat__value">2 h 15</span><div data-mn-spark="3,5,4,6,5,8,9"></div></div>
+            <div class="mn-card mn-stat"><span class="mn-stat__label">Streak</span><span class="mn-stat__value">12 days</span><span class="mn-stat__delta mn-stat__delta--up">Best week yet</span></div>
+          </div>
+          <div class="mn-card" style="padding:6px 16px">
+            <ul class="mn-list">
+              <li><input class="mn-check" type="checkbox" checked tabindex="-1"><div class="mn-list__main"><div class="mn-list__title">Morning sprint</div></div><span class="mn-list__end">08:00</span></li>
+              <li><input class="mn-check" type="checkbox" tabindex="-1"><div class="mn-list__main"><div class="mn-list__title">Finish sheet 7</div></div><span class="mn-list__end">14:00</span></li>
+              <li><input class="mn-check" type="checkbox" tabindex="-1"><div class="mn-list__main"><div class="mn-list__title">Call family</div></div><span class="mn-list__end">evening</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mn-section mn-section--alt" id="features">
+    <div class="mn-container">
+      <div class="mn-section__head"><h2>Everything a week needs, nothing it doesn't</h2><p>Six tools that work together instead of six apps that don't.</p></div>
+      <div class="mn-grid mn-grid--3 mn-gap-6">
+        <div class="mn-feature"><div class="mn-feature__icon"><i data-mn-icon="calendar"></i></div><h3>One calendar</h3><p>Lectures, training and dinners side by side, with time blocks you can drag.</p></div>
+        <div class="mn-feature"><div class="mn-feature__icon"><i data-mn-icon="check-circle"></i></div><h3>Tasks that fit the day</h3><p>Pick three things each morning. The rest waits quietly for later.</p></div>
+        <div class="mn-feature"><div class="mn-feature__icon"><i data-mn-icon="chart"></i></div><h3>Honest stats</h3><p>Focus time, streaks and sleep — shown plainly, without guilt.</p></div>
+        <div class="mn-feature"><div class="mn-feature__icon"><i data-mn-icon="moon"></i></div><h3>Day and night</h3><p>Warm paper colors by day, deep blue calm at night. Switches with your system.</p></div>
+        <div class="mn-feature"><div class="mn-feature__icon"><i data-mn-icon="phone"></i></div><h3>Every screen</h3><p>Bottom bar on your phone, rail on a tablet, full sidebar on a laptop.</p></div>
+        <div class="mn-feature"><div class="mn-feature__icon"><i data-mn-icon="lock"></i></div><h3>Private by default</h3><p>Your plans stay yours. Export everything whenever you like.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mn-section" id="how">
+    <div class="mn-container">
+      <div class="mn-section__head mn-section__head--center"><h2>Set up in two minutes</h2><p>Three short steps, then Grove gets out of your way.</p></div>
+      <div class="mn-tabs" data-mn-tabs style="max-width:760px;margin-inline:auto">
+        <div class="mn-tabs__list" role="tablist">
+          <button role="tab" aria-selected="true" aria-controls="how-1">Add your week</button>
+          <button role="tab" aria-controls="how-2">Pick three</button>
+          <button role="tab" aria-controls="how-3">Look back</button>
+        </div>
+        <div id="how-1"><div class="mn-split" style="--mn-split:1fr 1fr"><div><h3>Add your week</h3><p class="mn-muted">Import your uni timetable or type it in once. Repeating events take care of themselves.</p></div><div class="mn-card"><ul class="mn-list"><li><div class="mn-list__main"><div class="mn-list__title">PK1 lecture</div><div class="mn-list__meta">Mon, Wed · 10:00</div></div><span class="mn-badge mn-badge--soft">Weekly</span></li><li><div class="mn-list__main"><div class="mn-list__title">Run club</div><div class="mn-list__meta">Wed, Fri · 18:00</div></div><span class="mn-badge mn-badge--soft">Weekly</span></li></ul></div></div></div>
+        <div id="how-2" hidden><div class="mn-split" style="--mn-split:1fr 1fr"><div><h3>Pick three</h3><p class="mn-muted">Every morning Grove asks one question: which three things matter today?</p></div><div class="mn-card"><div class="mn-chips"><span class="mn-chip mn-chip--accent">Sheet 7</span><span class="mn-chip mn-chip--accent">Training</span><span class="mn-chip mn-chip--accent">Call family</span><span class="mn-chip">Laundry</span><span class="mn-chip">Read</span></div></div></div></div>
+        <div id="how-3" hidden><div class="mn-split" style="--mn-split:1fr 1fr"><div><h3>Look back</h3><p class="mn-muted">A short weekly review shows what worked, so next week is a little easier.</p></div><div class="mn-card"><div class="mn-hbars"><div class="mn-hbars__row"><span>Focus</span><div class="mn-hbars__track"><span style="--mn-v:78%"></span></div><span class="mn-hbars__value">14 h</span></div><div class="mn-hbars__row"><span>Training</span><div class="mn-hbars__track"><span style="--mn-v:60%"></span></div><span class="mn-hbars__value">3×</span></div></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mn-section mn-section--alt" id="pricing" data-mn-billing-scope>
+    <div class="mn-container">
+      <div class="mn-section__head mn-section__head--center"><h2>Simple pricing</h2><p>Start free. Upgrade when Grove has earned it.</p></div>
+      <div class="mn-row mn-row--center" style="margin-bottom:var(--mn-7)">
+        <div class="mn-segmented" data-mn-billing role="radiogroup" aria-label="Billing period">
+          <label><input type="radio" name="billing" value="monthly" checked><span>Monthly</span></label>
+          <label><input type="radio" name="billing" value="yearly"><span>Yearly · 2 months free</span></label>
+        </div>
+      </div>
+      <div class="mn-grid mn-grid--3" style="align-items:stretch">
+        <div class="mn-card mn-price">
+          <span class="mn-price__name">Free</span>
+          <span class="mn-price__amount">€0<span class="mn-price__period"> / forever</span></span>
+          <span class="mn-price__desc">For trying Grove on one device.</span>
+          <ul class="mn-price__list"><li>Calendar &amp; tasks</li><li>Day and night mode</li><li>7 days of stats</li><li class="is-off">Sync between devices</li></ul>
+          <a class="mn-btn mn-btn--secondary mn-btn--block" href="account.html#signup">Start free</a>
+        </div>
+        <div class="mn-card mn-price mn-price--featured">
+          <span class="mn-badge mn-badge--accent">Most chosen</span>
+          <span class="mn-price__name">Plus</span>
+          <span class="mn-price__amount"><span data-mn-monthly="€4" data-mn-yearly="€40">€4</span><span class="mn-price__period" data-mn-monthly=" / month" data-mn-yearly=" / year"> / month</span></span>
+          <span class="mn-price__desc">For students who live across phone and laptop.</span>
+          <ul class="mn-price__list"><li>Everything in Free</li><li>Sync on all devices</li><li>Unlimited stats history</li><li>Weekly review</li></ul>
+          <a class="mn-btn mn-btn--block" href="account.html#signup">Choose Plus</a>
+        </div>
+        <div class="mn-card mn-price">
+          <span class="mn-price__name">Team</span>
+          <span class="mn-price__amount"><span data-mn-monthly="€9" data-mn-yearly="€90">€9</span><span class="mn-price__period" data-mn-monthly=" / month" data-mn-yearly=" / year"> / month</span></span>
+          <span class="mn-price__desc">For study groups and small clubs.</span>
+          <ul class="mn-price__list"><li>Everything in Plus</li><li>Shared calendars</li><li>Up to 10 people</li><li>Group goals</li></ul>
+          <a class="mn-btn mn-btn--secondary mn-btn--block" href="account.html#signup">Choose Team</a>
+        </div>
+      </div>
+      <h3 style="margin-top:var(--mn-8)">Compare plans</h3>
+      <div class="mn-table-wrap">
+        <table class="mn-table mn-table--stack">
+          <thead><tr><th>Feature</th><th>Free</th><th>Plus</th><th>Team</th></tr></thead>
+          <tbody>
+            <tr><td>Devices</td><td>1</td><td>Unlimited</td><td>Unlimited</td></tr>
+            <tr><td>Stats history</td><td>7 days</td><td>Forever</td><td>Forever</td></tr>
+            <tr><td>Shared calendars</td><td>—</td><td>—</td><td>✓</td></tr>
+            <tr><td>Export</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mn-xs mn-muted" style="margin-top:var(--mn-3)">Sample prices.</p>
+    </div>
+  </section>
+
+  <section class="mn-section" id="faq">
+    <div class="mn-container mn-container--narrow">
+      <div class="mn-section__head"><h2>Questions</h2></div>
+      <details class="mn-accordion" open><summary>Is the free plan really free?</summary><p>Yes. No card, no trial timer. Upgrade only if you want sync and longer stats.</p></details>
+      <details class="mn-accordion"><summary>Does it work offline?</summary><p>Yes. Changes sync the next time you're online.</p></details>
+      <details class="mn-accordion"><summary>Can I switch between day and night?</summary><p>Grove follows your system by default. Use the sun/moon switch to choose yourself — it remembers.</p></details>
+      <details class="mn-accordion"><summary>How do I cancel?</summary><p>Settings → Billing → hold “Cancel plan”. Your data stays, you just go back to Free.</p></details>
+    </div>
+  </section>
+
+  <section class="mn-container" style="padding-bottom:clamp(48px,8vw,104px)">
+    <div class="mn-cta">
+      <h2>Make next week a calm one.</h2>
+      <p>It takes two minutes to set up. If it's not for you, export everything and leave.</p>
+      <div class="mn-row"><a class="mn-btn mn-btn--lg" href="account.html#signup">Start free</a><a class="mn-btn mn-btn--secondary mn-btn--lg" href="dashboard.html">See the demo</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="mn-footer">
+  <div class="mn-container">
+    <div class="mn-footer__grid">
+      <div class="mn-stack mn-gap-3"><span class="mn-logo"><span class="mn-logo__mark"><i data-mn-icon="leaf"></i></span>Grove</span><p>Calm planning for busy weeks.</p></div>
+      <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="dashboard.html">Demo</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Jobs</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Imprint</a></li></ul></div>
+    </div>
+    <div class="mn-footer__bottom"><span>© <span id="yr">2026</span> Grove · sample site</span><span>Built with Moss &amp; Night</span></div>
+  </div>
+</footer>
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>

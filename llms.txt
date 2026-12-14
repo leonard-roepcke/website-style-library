@@ -1,0 +1,34 @@
+# Moss & Night
+
+> Slot-in UI style library: plain CSS + small JS, no dependencies, day/night mode, responsive (phone < 600px, tablet 600–899px, laptop ≥ 900px). Prefix `mn-`. Font Outfit. AI agents must build all UI from these components and only use `--mn-*` tokens for anything custom.
+
+Install:
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/leonard-roepcke/website-style-library@1/dist/moss-night.css">
+<script src="https://cdn.jsdelivr.net/gh/leonard-roepcke/website-style-library@1/dist/moss-night.js"></script>
+
+## Docs
+- [AGENTS.md](https://github.com/leonard-roepcke/website-style-library/blob/main/AGENTS.md): rules, page skeletons, design decisions, JS API — read first
+- [Component reference](https://github.com/leonard-roepcke/website-style-library/blob/main/docs/components.md): every component with markup
+- [Tokens](https://github.com/leonard-roepcke/website-style-library/blob/main/docs/tokens.md): colors, spacing, type, radius
+- [JavaScript](https://github.com/leonard-roepcke/website-style-library/blob/main/docs/javascript.md): MN.* API and mn:* events
+- [Project setup](https://github.com/leonard-roepcke/website-style-library/blob/main/docs/project-setup.md): HTML, React, Vue, Svelte, offline
+
+## Templates
+- [Life dashboard (app shell)](https://github.com/leonard-roepcke/website-style-library/blob/main/templates/dashboard.html)
+- [Landing + pricing](https://github.com/leonard-roepcke/website-style-library/blob/main/templates/landing.html)
+- [Account, sign-up wizard, checkout](https://github.com/leonard-roepcke/website-style-library/blob/main/templates/account.html)
+- [Settings, billing, invoices](https://github.com/leonard-roepcke/website-style-library/blob/main/templates/settings.html)
+- [404](https://github.com/leonard-roepcke/website-style-library/blob/main/templates/404.html)
+
+## Component names (classes)
+Layout: mn-container mn-section mn-stack mn-row mn-grid mn-grid--2/3/4 mn-split mn-gap-1..8 mn-phone-only mn-tablet-up mn-laptop-up mn-below-laptop
+App: mn-app mn-app__side mn-app__main mn-app__top mn-app__content mn-sidenav mn-bottombar
+Website: mn-header mn-logo mn-drawer mn-footer mn-hero mn-section__head mn-feature mn-cta mn-media mn-center-page
+Buttons: mn-btn (--secondary --ghost --danger --sm --lg --block) mn-icon-btn mn-btn-group data-mn-hold data-mn-morph
+Forms: mn-form mn-form__row mn-field mn-label mn-hint mn-error mn-input mn-select mn-textarea mn-check mn-radio mn-switch mn-choice mn-theme-toggle mn-segmented mn-range mn-otp mn-dropzone mn-search mn-option mn-setting data-mn-validate
+Surfaces: mn-card mn-stat mn-profile mn-avatar mn-empty mn-badge mn-alert data-mn-tooltip
+Data: mn-list mn-chips mn-chip mn-table mn-table--stack mn-bars mn-hbars mn-progress data-mn-spark mn-skeleton mn-accordion
+Navigation: data-mn-tabs mn-breadcrumb mn-pagination data-mn-steps
+Overlays: data-mn-menu mn-menu__list mn-popover mn-modal mn-drawer MN.toast
+Business: mn-price data-mn-billing mn-option mn-summary
+Text: mn-mark mn-gradient-text mn-display mn-lead mn-kbd mn-code

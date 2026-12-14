@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grove — settings · Moss &amp; Night template</title>
+<link rel="stylesheet" href="../dist/moss-night.css">
+<script src="../dist/moss-night.js"></script>
+</head>
+<body>
+<!-- TEMPLATE: settings page inside the app shell — profile, billing (plan, invoices, cancel),
+     notifications (switches), security (sessions, delete account). Sample data. -->
+<div class="mn-app">
+  <aside class="mn-app__side">
+    <a class="mn-logo" href="dashboard.html"><span class="mn-logo__mark"><i data-mn-icon="leaf"></i></span><span class="mn-logo__text">Grove</span></a>
+    <nav class="mn-sidenav" aria-label="Main">
+      <a href="dashboard.html" data-mn-tooltip="Today"><i data-mn-icon="home"></i><span class="mn-sidenav__label">Today</span></a>
+      <a href="#" data-mn-tooltip="Calendar"><i data-mn-icon="calendar"></i><span class="mn-sidenav__label">Calendar</span></a>
+      <a href="dashboard.html#tasks" data-mn-tooltip="Tasks"><i data-mn-icon="check-circle"></i><span class="mn-sidenav__label">Tasks</span></a>
+      <a href="dashboard.html#focus" data-mn-tooltip="Stats"><i data-mn-icon="chart"></i><span class="mn-sidenav__label">Stats</span></a>
+    </nav>
+    <div class="mn-app__side-foot">
+      <nav class="mn-sidenav" aria-label="Account"><a href="settings.html" aria-current="page" data-mn-tooltip="Settings"><i data-mn-icon="settings"></i><span class="mn-sidenav__label">Settings</span></a></nav>
+    </div>
+  </aside>
+
+  <div class="mn-app__main">
+    <header class="mn-app__top">
+      <h1>Settings</h1>
+      <span class="mn-spacer"></span>
+      <label class="mn-theme-toggle" title="Day / night"><input type="checkbox" data-mn-theme-toggle aria-label="Night mode"><span class="mn-theme-toggle__track"></span></label>
+    </header>
+
+    <main class="mn-app__content" style="max-width:900px">
+      <nav class="mn-breadcrumb" aria-label="Breadcrumb" style="margin-bottom:var(--mn-4)"><ol><li><a href="dashboard.html">Home</a></li><li><a href="settings.html">Settings</a></li><li><span aria-current="page" id="crumb">Profile</span></li></ol></nav>
+
+      <div class="mn-tabs" data-mn-tabs id="tabs">
+        <div class="mn-tabs__list" role="tablist">
+          <button role="tab" aria-selected="true" aria-controls="tab-profile">Profile</button>
+          <button role="tab" aria-controls="tab-billing">Billing</button>
+          <button role="tab" aria-controls="tab-notify">Notifications</button>
+          <button role="tab" aria-controls="tab-security">Security</button>
+        </div>
+
+        <section id="tab-profile" class="mn-stack mn-gap-5">
+          <div class="mn-card mn-profile mn-profile--row">
+            <span class="mn-avatar mn-avatar--lg">L</span>
+            <span class="mn-profile__name">Leo K.</span>
+            <span class="mn-profile__meta">Informatik · Konstanz · Plus member</span>
+            <div class="mn-row"><button class="mn-btn mn-btn--secondary mn-btn--sm" data-mn-open="#photo">Change photo</button></div>
+          </div>
+          <form class="mn-card mn-form" data-mn-validate="prevent" id="profile-form">
+            <div class="mn-form__row">
+              <div class="mn-field"><label class="mn-label" for="p-name">Display name</label><input class="mn-input" id="p-name" value="Leo K." required data-mn-error="A display name is required."><p class="mn-error"></p></div>
+              <div class="mn-field"><label class="mn-label" for="p-email">Email</label><input class="mn-input" type="email" id="p-email" value="leo@example.com" required><p class="mn-error"></p></div>
+            </div>
+            <div class="mn-form__row">
+              <div class="mn-field"><label class="mn-label" for="p-lang">Language</label><select class="mn-select" id="p-lang"><option>English</option><option>Deutsch</option></select></div>
+              <div class="mn-field"><label class="mn-label" for="p-week">Week starts on</label><select class="mn-select" id="p-week"><option>Monday</option><option>Sunday</option></select></div>
+            </div>
+            <div class="mn-field"><label class="mn-label" for="p-bio">About you <span class="mn-optional">(optional)</span></label><textarea class="mn-textarea" id="p-bio" maxlength="160" placeholder="Shown to people in shared calendars"></textarea><p class="mn-hint">Up to 160 characters.</p></div>
+            <div class="mn-row mn-row--end"><button class="mn-btn mn-btn--ghost" type="reset">Discard</button><button class="mn-btn" type="submit" id="save">Save changes</button></div>
+          </form>
+        </section>
+
+        <section id="tab-billing" class="mn-stack mn-gap-5" hidden>
+          <div class="mn-card">
+            <div class="mn-card__head"><h3>Current plan</h3><span class="mn-badge mn-badge--success mn-badge--dot">Active</span></div>
+            <div class="mn-row mn-row--between mn-row--top mn-gap-5">
+              <div class="mn-stat"><span class="mn-stat__label">Plus · monthly</span><span class="mn-stat__value">€4 <span class="mn-price__period">/ month</span></span><span class="mn-stat__delta">Renews on 14 January</span></div>
+              <div class="mn-row"><a class="mn-btn mn-btn--secondary" href="landing.html#pricing">Change plan</a><button class="mn-btn mn-btn--secondary mn-btn--danger" data-mn-hold id="cancel-plan">Hold to cancel plan</button></div>
+            </div>
+          </div>
+          <div class="mn-card">
+            <div class="mn-card__head"><h3>Payment method</h3><button class="mn-btn mn-btn--ghost mn-btn--sm">Update</button></div>
+            <div class="mn-row"><span class="mn-avatar mn-avatar--soft"><i data-mn-icon="card"></i></span><div><div style="font-weight:500">Visa ending in 4242</div><div class="mn-small mn-muted">Expires 08 / 28</div></div></div>
+          </div>
+          <div>
+            <h3>Invoices</h3>
+            <div class="mn-table-wrap">
+              <table class="mn-table mn-table--stack">
+                <thead><tr><th>Date</th><th>Description</th><th class="mn-num">Amount</th><th>Status</th><th><span class="mn-sr-only">Download</span></th></tr></thead>
+                <tbody>
+                  <tr><td>14 Dec 2026</td><td>Plus · monthly</td><td class="mn-num">€4.00</td><td><span class="mn-badge mn-badge--success">Paid</span></td><td><button class="mn-icon-btn" aria-label="Download December invoice" data-dl><i data-mn-icon="download"></i></button></td></tr>
+                  <tr><td>14 Nov 2026</td><td>Plus · monthly</td><td class="mn-num">€4.00</td><td><span class="mn-badge mn-badge--success">Paid</span></td><td><button class="mn-icon-btn" aria-label="Download November invoice" data-dl><i data-mn-icon="download"></i></button></td></tr>
+                  <tr><td>14 Oct 2026</td><td>Plus · monthly</td><td class="mn-num">€2.00</td><td><span class="mn-badge mn-badge--info">Student −50%</span></td><td><button class="mn-icon-btn" aria-label="Download October invoice" data-dl><i data-mn-icon="download"></i></button></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="mn-row mn-row--center" style="margin-top:var(--mn-4)"><nav class="mn-pagination" aria-label="Invoice pages"><a href="#" aria-label="Previous page"><i data-mn-icon="chevron-left"></i></a><a href="#" aria-current="page">1</a><a href="#">2</a><span>…</span><a href="#">6</a><a href="#" aria-label="Next page"><i data-mn-icon="chevron-right"></i></a></nav></div>
+          </div>
+        </section>
+
+        <section id="tab-notify" class="mn-card" hidden>
+          <div class="mn-setting"><div class="mn-setting__text"><div class="mn-setting__title">Morning plan</div><div class="mn-setting__desc">A nudge to pick your three things.</div></div><input class="mn-switch" type="checkbox" role="switch" checked aria-label="Morning plan"></div>
+          <div class="mn-setting"><div class="mn-setting__text"><div class="mn-setting__title">Due soon</div><div class="mn-setting__desc">Tasks due in the next 2 hours.</div></div><input class="mn-switch" type="checkbox" role="switch" checked aria-label="Due soon"></div>
+          <div class="mn-setting"><div class="mn-setting__text"><div class="mn-setting__title">Invites</div><div class="mn-setting__desc">When someone shares a calendar with you.</div></div><input class="mn-switch" type="checkbox" role="switch" aria-label="Invites"></div>
+          <div class="mn-setting"><div class="mn-setting__text"><div class="mn-setting__title">Email summary</div><div class="mn-setting__desc">How often we email you a recap.</div></div>
+            <div class="mn-segmented" role="radiogroup" aria-label="Email summary"><label><input type="radio" name="digest"><span>Off</span></label><label><input type="radio" name="digest" checked><span>Weekly</span></label><label><input type="radio" name="digest"><span>Daily</span></label></div>
+          </div>
+          <div class="mn-setting" style="flex-wrap:wrap"><div class="mn-setting__text"><div class="mn-setting__title">Quiet hours start</div><div class="mn-setting__desc">No notifications after <strong><output id="qh">22</output>:00</strong>.</div></div>
+            <input class="mn-range" type="range" min="18" max="24" value="22" data-mn-output="#qh" aria-label="Quiet hours start" style="max-width:220px">
+          </div>
+        </section>
+
+        <section id="tab-security" class="mn-stack mn-gap-5" hidden>
+          <div class="mn-card">
+            <div class="mn-setting"><div class="mn-setting__text"><div class="mn-setting__title">Two-step login</div><div class="mn-setting__desc">Ask for an email code on new devices.</div></div><input class="mn-switch" type="checkbox" role="switch" checked aria-label="Two-step login"></div>
+          </div>
+          <div class="mn-card">
+            <div class="mn-card__head"><h3>Signed-in devices</h3></div>
+            <ul class="mn-list">
+              <li><span class="mn-avatar mn-avatar--soft"><i data-mn-icon="laptop"></i></span><div class="mn-list__main"><div class="mn-list__title">Laptop · Firefox</div><div class="mn-list__meta">Konstanz · this device</div></div><span class="mn-badge mn-badge--soft">Current</span></li>
+              <li><span class="mn-avatar mn-avatar--soft"><i data-mn-icon="phone"></i></span><div class="mn-list__main"><div class="mn-list__title">Phone · Grove app</div><div class="mn-list__meta">Konstanz · 2 hours ago</div></div><button class="mn-btn mn-btn--ghost mn-btn--sm" data-signout>Sign out</button></li>
+            </ul>
+          </div>
+          <div class="mn-card" style="border-color:color-mix(in srgb,var(--mn-danger) 40%,var(--mn-line))">
+            <div class="mn-card__head"><h3>Delete account</h3></div>
+            <p class="mn-muted">This removes your plans, tasks and stats for good. Export first if you want to keep them.</p>
+            <div class="mn-row"><button class="mn-btn mn-btn--secondary">Export my data</button><button class="mn-btn mn-btn--danger" data-mn-open="#delete">Delete account…</button></div>
+          </div>
+        </section>
+      </div>
+      <p class="mn-xs mn-muted" style="margin-top:var(--mn-6)">Sample data.</p>
+    </main>
+  </div>
+
+  <nav class="mn-bottombar" aria-label="Main">
+    <a href="dashboard.html"><i data-mn-icon="home"></i>Today</a>
+    <a href="#"><i data-mn-icon="calendar"></i>Calendar</a>
+    <a href="dashboard.html#tasks"><i data-mn-icon="check-circle"></i>Tasks</a>
+    <a href="dashboard.html#focus"><i data-mn-icon="chart"></i>Stats</a>
+    <a href="settings.html" aria-current="page"><i data-mn-icon="user"></i>Me</a>
+  </nav>
+</div>
+
+<dialog class="mn-modal" id="photo" aria-labelledby="ph-title">
+  <div class="mn-modal__box">
+    <div class="mn-modal__head"><h2 id="ph-title">Profile photo</h2><button class="mn-icon-btn" data-mn-close aria-label="Close"><i data-mn-icon="x"></i></button></div>
+    <label class="mn-dropzone"><input type="file" accept="image/*"><i data-mn-icon="upload"></i><strong>Drop a photo</strong><span class="mn-small">or click to browse</span></label>
+    <div class="mn-modal__foot"><button class="mn-btn mn-btn--secondary" data-mn-close>Cancel</button><button class="mn-btn" data-mn-close="save">Save photo</button></div>
+  </div>
+</dialog>
+
+<dialog class="mn-modal" id="delete" aria-labelledby="del-title">
+  <form class="mn-modal__box mn-form" data-mn-validate="prevent" id="delete-form">
+    <div class="mn-modal__head"><h2 id="del-title">Delete your account?</h2><button type="button" class="mn-icon-btn" data-mn-close aria-label="Close"><i data-mn-icon="x"></i></button></div>
+    <p class="mn-modal__body">This can't be undone. Type <strong>DELETE</strong> to confirm.</p>
+    <div class="mn-field"><label class="mn-label mn-sr-only" for="del-confirm">Type DELETE</label><input class="mn-input" id="del-confirm" required pattern="DELETE" autocomplete="off" data-mn-error="Type DELETE in capital letters."><p class="mn-error"></p></div>
+    <div class="mn-modal__foot"><button type="button" class="mn-btn mn-btn--secondary" data-mn-close>Keep my account</button><button class="mn-btn mn-btn--danger" type="submit">Delete forever</button></div>
+  </form>
+</dialog>
+
+<script>
+/* Template wiring only. */
+document.getElementById("tabs").addEventListener("mn:tab", e => { document.getElementById("crumb").textContent = e.detail.tab.textContent; });
+document.getElementById("profile-form").addEventListener("mn:valid", () => {
+  const b = document.getElementById("save"); MN.busy(b);
+  setTimeout(() => { MN.success(b); MN.toast("Profile saved", { type: "success" }); }, 800);
+});
+document.getElementById("cancel-plan").addEventListener("mn:confirm", () => MN.toast("Plan cancelled — you're on Free from 14 January", { action: "Undo", onAction: () => MN.toast("Plan kept", { type: "success" }) }));
+document.querySelectorAll("[data-dl]").forEach(b => b.addEventListener("click", () => MN.toast("Invoice downloaded (demo)")));
+document.querySelectorAll("[data-signout]").forEach(b => b.addEventListener("click", () => { b.closest("li").remove(); MN.toast("Signed out of that device"); }));
+document.querySelectorAll(".mn-switch").forEach(s => s.addEventListener("change", () => MN.toast(s.getAttribute("aria-label") + (s.checked ? " on" : " off"))));
+document.getElementById("photo").addEventListener("mn:close", e => { if (e.target.returnValue === "save") MN.toast("Photo updated", { type: "success" }); });
+document.getElementById("delete-form").addEventListener("mn:valid", () => { MN.close("#delete"); MN.toast("Account deleted (demo — nothing happened)", { type: "danger" }); });
+</script>
+</body>
+</html>
